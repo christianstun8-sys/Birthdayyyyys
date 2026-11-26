@@ -27,7 +27,7 @@ FEATURES = {
 }
 
 # --- BETA MANAGEMENT ---
-beta = True
+beta = False
 debug  = False
 
 if beta:
