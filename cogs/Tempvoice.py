@@ -5,9 +5,9 @@ from pathlib import Path
 from discord.app_commands import locale_str
 from utils.logger import log
 
-class RenameModal(discord.ui.Modal, title="Kanal umbenennen"):
+class RenameModal(discord.ui.Modal):
     def __init__(self, voice_channel: discord.VoiceChannel):
-        super().__init__()
+        super().__init__(title="Kanal umbenennen")
         self.voice_channel = voice_channel
 
     new_name = discord.ui.TextInput(
@@ -24,9 +24,9 @@ class RenameModal(discord.ui.Modal, title="Kanal umbenennen"):
             ephemeral=True
         )
 
-class LimitModal(discord.ui.Modal, title="Benutzerlimit ändern"):
+class LimitModal(discord.ui.Modal):
     def __init__(self, voice_channel: discord.VoiceChannel):
-        super().__init__()
+        super().__init__(title="Benutzerlimit ändern")
         self.voice_channel = voice_channel
 
     new_limit = discord.ui.TextInput(

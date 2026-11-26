@@ -534,7 +534,7 @@ msgstr "Mensaje en el embed (%mention, %username)"
 #: cogs/config_commands.py:519
 #, python-format
 msgid "Footer im Embed (optional, %username)"
-msgstr "Pie de página en el embed (opcional, %username)"
+msgstr "Pie de página (opcional, %username)"
 
 #: cogs/config_commands.py:520
 msgid "Kein Footer"

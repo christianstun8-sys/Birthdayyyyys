@@ -20,7 +20,7 @@ class InfoCommands(commands.Cog, name="InfoCommands"):
             embed_color = 0x45a6c9
             lang = "en"
         else:
-            await self.bot.load_bot_config(self.bot, interaction.guild.id)
+            await self.bot.load_bot_config(interaction.guild.id)
             embed_color = self.bot.guild_configs.get(interaction.guild.id, {}).get("config_embed_color", 0x45a6c9)
             lang = self.bot.guild_configs.get(interaction.guild.id, {}).get("lang", "en")
 
@@ -56,7 +56,7 @@ class InfoCommands(commands.Cog, name="InfoCommands"):
             return
 
         guild_id = interaction.guild.id
-        await self.bot.load_bot_config(self.bot, guild_id)
+        await self.bot.load_bot_config(guild_id)
         lang = self.bot.guild_configs.get(interaction.guild.id, {}).get("lang", "en")
         _ = translator.get_translation(lang)
         channel = interaction.channel
@@ -123,14 +123,19 @@ class InfoCommands(commands.Cog, name="InfoCommands"):
     )
     async def ping_command(self, interaction: discord.Interaction):
         discord_latency_ms = round(self.bot.latency * 1000)
-        await interaction.response.defer(thinking=True, ephemeral=True)
+        try:
+            await interaction.response.defer(thinking=True, ephemeral=True)
+        except discord.InteractionResponded:
+            pass
+        except Exception as e:
+            log(f"Failed to defer interaction in ping_command: {e}", 'ERROR')
         start_time = time.perf_counter()
 
         if interaction.guild is None:
             embed_color = 0x45a6c9
             lang = "en"
         else:
-            await self.bot.load_bot_config(self.bot, interaction.guild.id)
+            await self.bot.load_bot_config(interaction.guild.id)
             embed_color = self.bot.guild_configs.get(interaction.guild.id, {}).get("config_embed_color", 0x45a6c9)
             lang = self.bot.guild_configs.get(interaction.guild.id, {}).get("lang", "en")
 

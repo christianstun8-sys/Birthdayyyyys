@@ -8,7 +8,7 @@
 
 A multi-functional Discord bot for birthday management and server administration.
 
-Version: 6.2.2
+Version: 6.3
 Python: 3.8+
 Discord.py: 2.0+
 
@@ -78,11 +78,20 @@ DISCORD_SUPPORT_SERVER= # Your support server ID, leave empty if you don't have 
 
 # --- DATABASE CONFIGURATION ---
 # Your database configuration, MySQL or any fork of it is supported
-DB_HOST=-
+DB_HOST=
 DB_NAME=
 DB_PORT=
 DB_USER_NAME=
 DB_PASSWORD=
+
+# --- ENCRYPTION CONFIGURATION ---
+# Enable application-level encryption for sensitive data (birthdays)
+# Generate an encryption key with: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+ENCRYPTION=False
+ENCRYPTION_KEY=
+# Optional: SSL certificate file path for encrypted database connection
+# Leave empty if you don't have/want SSL certificate verification
+ENCRYPTION_CERTIFICATE_FILE_PATH=
 
 # --- FEATURE CONFIGURATION ---
 # TopGG: Enable/disable TopGG statistics posting
@@ -98,6 +107,53 @@ UPTIME_KUMA_INTERVAL=30 # In seconds, 30 by default
 # Jishaku: Enable/disable Jishaku extension
 JISHAKU=True
 ```
+
+## Encryption & Security
+
+### Application-Level Encryption
+
+Birthdayyyyys supports application-level encryption for sensitive data (birthdays) using Fernet encryption (AES-128 in CBC mode with PKCS7 padding).
+
+**To enable encryption:**
+
+1. Generate an encryption key:
+```bash
+python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+```
+
+2. Set the following in your `.env`:
+```env
+ENCRYPTION=True
+ENCRYPTION_KEY=your_generated_key_here
+```
+
+3. **Important**: If you have existing unencrypted data in your database, you must migrate it before enabling encryption. The bot includes a fallback mechanism that will attempt to decrypt data, but for best security, run the migration.
+
+**Migrating existing data:**
+
+If you have existing birthday data in your database and want to enable encryption, you should:
+
+1. Backup your database
+2. Run a migration script to encrypt existing data (contact support for assistance)
+3. Enable `ENCRYPTION=True` in your `.env`
+
+### SSL/TLS Database Connection
+
+The bot supports SSL/TLS encrypted connections to your MySQL database. This is optional and separate from application-level encryption.
+
+**To enable SSL:**
+
+1. Place your SSL certificate file (e.g., `ca.pem`) in the project directory
+2. Set in your `.env`:
+```env
+ENCRYPTION_CERTIFICATE_FILE_PATH=ca.pem
+```
+
+**Note:** SSL certificate verification is only used if a certificate file is provided. If you don't have/want SSL, leave `ENCRYPTION_CERTIFICATE_FILE_PATH` empty. Application-level encryption (Fernet) will still work without SSL.
+
+> [!WARNING]
+> The `aiomysql` library has known SSL connection issues, especially on Windows. If you encounter SSL connection errors, consider using application-level encryption only (without SSL) or use a different MySQL driver. It's not my fault.
+
 
 ## Project Structure
 

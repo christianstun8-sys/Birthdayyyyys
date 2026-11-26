@@ -94,11 +94,16 @@ class SetupGuideView(discord.ui.View):
     async def config_button(self, interaction: discord.Interaction, button: discord.ui.Button):
         lang = self.bot.guild_configs.get(self.guild_id, {}).get("lang", "en")
         _ = translator.get_translation(lang)
-        
-        await interaction.response.defer(ephemeral=True)
-        
+
+        try:
+            await interaction.response.defer(ephemeral=True)
+        except discord.InteractionResponded:
+            pass
+        except Exception as e:
+            log(f"Failed to defer interaction in config_button: {e}", 'ERROR')
+
         guild_id = interaction.guild.id
-        await self.bot.load_bot_config(self.bot, guild_id)
+        await self.bot.load_bot_config(guild_id)
         
         from cogs.config_commands import build_config_embed, MainConfigView
         embed = await build_config_embed(self.bot, guild_id)

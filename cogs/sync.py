@@ -18,7 +18,7 @@ class SyncCommand(commands.Cog):
         msg = await ctx.send(embed=loadingembed)
         no_sc = False
         error = None
-        synced = False
+        synced = []
         embed = None
         try:
             synced = await self.bot.tree.sync()

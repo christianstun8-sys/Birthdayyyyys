@@ -4,7 +4,8 @@ from discord import app_commands
 from discord.ext import commands
 import pytz
 from utils.babel import translator
-from eventmessages import unknown_error
+from utils.encryption import encryption_manager
+from utils.logger import log
 
 class BirthdayPaginatorView(discord.ui.View):
     def __init__(self, pages: list[discord.Embed], author_id: int):
@@ -87,95 +88,106 @@ class BirthdayCommands(commands.Cog, name="BirthdayCommands"):
         if interaction.guild is None:
             return await interaction.response.send_message("❌ Only possible on a server.", ephemeral=False)
 
-        try:
-            lang = (
-                self.bot.guild_configs.get(interaction.guild_id, {}).get("lang", "en")
+        lang = (
+            self.bot.guild_configs.get(interaction.guild_id, {}).get("lang", "en")
+        )
+        _ = translator.get_translation(lang)
+
+        if user is not None and not interaction.user.guild_permissions.manage_guild:
+            return await interaction.response.send_message(
+                _("⚠️ Du hast keine Berechtigung dazu."), ephemeral=True
             )
-            _ = translator.get_translation(lang)
 
-            if user is not None and not interaction.user.guild_permissions.manage_guild:
-                return await interaction.response.send_message(
-                    _("⚠️ Du hast keine Berechtigung dazu."), ephemeral=True
+        if timezone not in pytz.all_timezones:
+            return await interaction.response.send_message(
+                _("Ungültige Zeitzone! Bitte wähle eine aus der Liste."),
+                ephemeral=True,
+            )
+
+        try:
+            date(year if year else 2000, month, day)
+        except ValueError:
+            return await interaction.response.send_message(
+                _("❌ Ungültiges Datum angegeben!"), ephemeral=True
+            )
+
+        target_user_id = user.id if user else interaction.user.id
+
+        encrypted_month = encryption_manager.encrypt(str(month))
+        encrypted_day = encryption_manager.encrypt(str(day))
+        encrypted_year = encryption_manager.encrypt(str(year)) if year else None
+        encrypted_timezone = encryption_manager.encrypt(timezone)
+
+        try:
+            await interaction.response.defer(ephemeral=True)
+        except discord.InteractionResponded:
+            pass
+        except discord.NotFound:
+            pass
+        except Exception as e:
+            log(f"Failed to defer interaction in birthday_set: {e}", 'ERROR')
+
+        async with self.bot.db_pool.acquire() as conn:
+            async with conn.cursor() as cursor:
+                await cursor.execute(
+                    """
+                    INSERT INTO birthdays (guild_id, user_id, month, day, year, timezone)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    ON DUPLICATE KEY UPDATE
+                        month = VALUES(month),
+                        day = VALUES(day),
+                        year = VALUES(year),
+                        timezone = VALUES(timezone)
+                """,
+                (interaction.guild_id, target_user_id, encrypted_month, encrypted_day, encrypted_year, encrypted_timezone),
                 )
+                await conn.commit()
 
-            if timezone not in pytz.all_timezones:
-                return await interaction.response.send_message(
-                    _("Ungültige Zeitzone! Bitte wähle eine aus der Liste."),
-                    ephemeral=True,
-                )
-
-            try:
-                date(year if year else 2000, month, day)
-            except ValueError:
-                return await interaction.response.send_message(
-                    _("❌ Ungültiges Datum angegeben!"), ephemeral=True
-                )
-
-            target_user_id = user.id if user else interaction.user.id
-
-            async with self.bot.db_pool.acquire() as conn:
-                async with conn.cursor() as cursor:
-                    await cursor.execute(
-                        """
-                        INSERT INTO birthdays (guild_id, user_id, month, day, year, timezone)
-                        VALUES (%s, %s, %s, %s, %s, %s)
-                        ON DUPLICATE KEY UPDATE
-                            month = VALUES(month),
-                            day = VALUES(day),
-                            year = VALUES(year),
-                            timezone = VALUES(timezone)
-                    """,
-                    (interaction.guild_id, target_user_id, month, day, year, timezone),
-                    )
-                    await conn.commit()
-
-            if user:
-                if year:
-                    return await interaction.response.send_message(
-                        _(
-                            "✅ Der Geburtstag von {mention} wurde auf den"
-                            " {day:02d}.{month:02d}.{year} ({timezone}) gesetzt!"
-                        ).format(
-                            mention=user.mention,
-                            day=day,
-                            month=month,
-                            year=year,
-                            timezone=timezone,
-                        ),
-                        ephemeral=True,
-                    )
-                else:
-                    return await interaction.response.send_message(
-                        _(
-                            "✅ Der Geburtstag von {mention} wurde auf den"
-                            " {day:02d}.{month:02d} ({timezone}) gesetzt!"
-                        ).format(
-                            mention=user.mention,
-                            day=day,
-                            month=month,
-                            timezone=timezone,
-                        ),
-                        ephemeral=True,
-                    )
-
+        if user:
             if year:
-                await interaction.response.send_message(
+                return await interaction.followup.send(
                     _(
-                        "✅ Dein Geburtstag wurde auf den {day:02d}.{month:02d}.{year}"
-                        " ({timezone}) gesetzt!"
-                    ).format(day=day, month=month, year=year, timezone=timezone),
+                        "✅ Der Geburtstag von {mention} wurde auf den"
+                        " {day:02d}.{month:02d}.{year} ({timezone}) gesetzt!"
+                    ).format(
+                        mention=user.mention,
+                        day=day,
+                        month=month,
+                        year=year,
+                        timezone=timezone,
+                    ),
                     ephemeral=True,
                 )
             else:
-                await interaction.response.send_message(
+                return await interaction.followup.send(
                     _(
-                        "✅ Dein Geburtstag wurde auf den {day:02d}.{month:02d}."
-                        " ({timezone}) gesetzt!"
-                    ).format(day=day, month=month, timezone=timezone),
+                        "✅ Der Geburtstag von {mention} wurde auf den"
+                        " {day:02d}.{month:02d} ({timezone}) gesetzt!"
+                    ).format(
+                        mention=user.mention,
+                        day=day,
+                        month=month,
+                        timezone=timezone,
+                    ),
                     ephemeral=True,
                 )
-        except Exception as e:
-            await unknown_error(interaction.client, interaction, str(e))
+
+        if year:
+            await interaction.followup.send(
+                _(
+                    "✅ Dein Geburtstag wurde auf den {day:02d}.{month:02d}.{year}"
+                    " ({timezone}) gesetzt!"
+                ).format(day=day, month=month, year=year, timezone=timezone),
+                ephemeral=True,
+            )
+        else:
+            await interaction.followup.send(
+                _(
+                    "✅ Dein Geburtstag wurde auf den {day:02d}.{month:02d}."
+                    " ({timezone}) gesetzt!"
+                ).format(day=day, month=month, timezone=timezone),
+                ephemeral=True,
+            )
 
     @app_commands.command(
         name=app_commands.locale_str("cmd_birthday_remove_name"),
@@ -189,39 +201,46 @@ class BirthdayCommands(commands.Cog, name="BirthdayCommands"):
     ):
         if interaction.guild is None:
             return await interaction.response.send_message("❌ Only possible on a server.", ephemeral=False)
+
+        lang = (
+            self.bot.guild_configs.get(interaction.guild_id, {}).get("lang", "en")
+        )
+        _ = translator.get_translation(lang)
+
+        if user is not None and not interaction.user.guild_permissions.manage_guild:
+            return await interaction.response.send_message(
+                _("⚠️ Du hast keine Berechtigung dazu."), ephemeral=True
+            )
+
+        target_user_id = user.id if user else interaction.user.id
+
         try:
-            lang = (
-                self.bot.guild_configs.get(interaction.guild_id, {}).get("lang", "en")
-            )
-            _ = translator.get_translation(lang)
-
-            if user is not None and not interaction.user.guild_permissions.manage_guild:
-                return await interaction.response.send_message(
-                    _("⚠️ Du hast keine Berechtigung dazu."), ephemeral=True
-                )
-
-            target_user_id = user.id if user else interaction.user.id
-
-            async with self.bot.db_pool.acquire() as conn:
-                async with conn.cursor() as cursor:
-                    await cursor.execute(
-                        "DELETE FROM birthdays WHERE guild_id = %s AND user_id = %s",
-                        (interaction.guild_id, target_user_id),
-                    )
-                    await conn.commit()
-
-            if user:
-                return await interaction.response.send_message(
-                    _("✅ Der Geburtstag von {mention} wurde gelöscht.").format(
-                        mention=user.mention
-                    ),
-                    ephemeral=True,
-                )
-            await interaction.response.send_message(
-                _("✅ Dein Geburtstag wurde gelöscht."), ephemeral=True
-            )
+            await interaction.response.defer(ephemeral=True)
+        except discord.InteractionResponded:
+            pass
+        except discord.NotFound:
+            pass
         except Exception as e:
-            await unknown_error(interaction.client, interaction, str(e))
+            log(f"Failed to defer interaction in birthday_remove: {e}", 'ERROR')
+
+        async with self.bot.db_pool.acquire() as conn:
+            async with conn.cursor() as cursor:
+                await cursor.execute(
+                    "DELETE FROM birthdays WHERE guild_id = %s AND user_id = %s",
+                    (interaction.guild_id, target_user_id),
+                )
+                await conn.commit()
+
+        if user:
+            return await interaction.followup.send(
+                _("✅ Der Geburtstag von {mention} wurde gelöscht.").format(
+                    mention=user.mention
+                ),
+                ephemeral=True,
+            )
+        await interaction.followup.send(
+            _("✅ Dein Geburtstag wurde gelöscht."), ephemeral=True
+        )
 
     @app_commands.command(
         name=app_commands.locale_str("cmd_birthday_show_name"),
@@ -235,81 +254,98 @@ class BirthdayCommands(commands.Cog, name="BirthdayCommands"):
     ):
         if interaction.guild is None:
             return await interaction.response.send_message("❌ Only possible on a server.", ephemeral=False)
+
         try:
-            lang = (
-                self.bot.guild_configs.get(interaction.guild_id, {}).get("lang", "en")
-            )
-            _ = translator.get_translation(lang)
-
-            target_user_id = user.id if user else interaction.user.id
-
-            async with self.bot.db_pool.acquire() as conn:
-                async with conn.cursor() as cursor:
-                    await cursor.execute(
-                        """SELECT month, day, year, timezone
-                           FROM birthdays
-                           WHERE guild_id = %s AND user_id = %s""",
-                        (interaction.guild_id, target_user_id),
-                    )
-                    row = await cursor.fetchone()
-
-                    if row:
-                        month, day, year, tz = row
-                        if user:
-                            if year:
-                                return await interaction.response.send_message(
-                                    _(
-                                        "Der Geburtstag von {mention} ist am"
-                                        " {day:02d}.{month:02d}.{year} ({tz})."
-                                    ).format(
-                                        day=day,
-                                        month=month,
-                                        year=year,
-                                        tz=tz,
-                                        mention=user.mention,
-                                    ),
-                                    ephemeral=True,
-                                )
-                            else:
-                                return await interaction.response.send_message(
-                                    _(
-                                        "Der Geburtstag von {mention} ist am"
-                                        " {day:02d}.{month:02d} ({tz})."
-                                    ).format(day=day, month=month, tz=tz, mention=user.mention),
-                                    ephemeral=True,
-                                )
-                        else:
-                            if year:
-                                return await interaction.response.send_message(
-                                    _(
-                                        "Dein Geburtstag ist am {day:02d}.{month:02d}.{year}"
-                                        " ({tz})."
-                                    ).format(day=day, month=month, year=year, tz=tz),
-                                    ephemeral=True,
-                                )
-                            else:
-                                return await interaction.response.send_message(
-                                    _("Dein Geburtstag ist am {day:02d}.{month:02d}. ({tz}).").format(
-                                        day=day, month=month, tz=tz
-                                    ),
-                                    ephemeral=True,
-                                )
-                    else:
-                        if user:
-                            return await interaction.response.send_message(
-                                _(
-                                    "❌ Der Benutzer {mention} hat noch keinen Geburtstag"
-                                    " registriert."
-                                ).format(mention=user.mention),
-                                ephemeral=True,
-                            )
-                        else:
-                            return await interaction.response.send_message(
-                                _("❌ Du hast noch keinen Geburtstag registriert."),
-                                ephemeral=True,
-                            )
+            await interaction.response.defer(ephemeral=True)
+        except discord.InteractionResponded:
+            pass
+        except discord.NotFound:
+            pass
         except Exception as e:
-            await unknown_error(interaction.client, interaction, str(e))
+            log(f"Failed to defer interaction in birthday_show: {e}", 'ERROR')
+
+        lang = (
+            self.bot.guild_configs.get(interaction.guild_id, {}).get("lang", "en")
+        )
+        _ = translator.get_translation(lang)
+
+        target_user_id = user.id if user else interaction.user.id
+
+        async with self.bot.db_pool.acquire() as conn:
+            async with conn.cursor() as cursor:
+                await cursor.execute(
+                    """SELECT month, day, year, timezone
+                       FROM birthdays
+                       WHERE guild_id = %s AND user_id = %s""",
+                    (interaction.guild_id, target_user_id),
+                )
+                row = await cursor.fetchone()
+
+                if row:
+                    encrypted_month, encrypted_day, encrypted_year, encrypted_tz = row
+                    try:
+                        month = int(encryption_manager.decrypt(encrypted_month))
+                        day = int(encryption_manager.decrypt(encrypted_day))
+                        year = int(encryption_manager.decrypt(encrypted_year)) if encrypted_year else None
+                        tz = encryption_manager.decrypt(encrypted_tz)
+                    except Exception:
+                        month = int(encrypted_month)
+                        day = int(encrypted_day)
+                        year = int(encrypted_year) if encrypted_year else None
+                        tz = encrypted_tz
+                    if user:
+                        if year:
+                            return await interaction.followup.send(
+                                _(
+                                    "Der Geburtstag von {mention} ist am"
+                                    " {day:02d}.{month:02d}.{year} ({tz})."
+                                ).format(
+                                    day=day,
+                                    month=month,
+                                    year=year,
+                                    tz=tz,
+                                    mention=user.mention,
+                                ),
+                                ephemeral=True,
+                            )
+                        else:
+                            return await interaction.followup.send(
+                                _(
+                                    "Der Geburtstag von {mention} ist am"
+                                    " {day:02d}.{month:02d} ({tz})."
+                                ).format(day=day, month=month, tz=tz, mention=user.mention),
+                                ephemeral=True,
+                            )
+                    else:
+                        if year:
+                            return await interaction.followup.send(
+                                _(
+                                    "Dein Geburtstag ist am {day:02d}.{month:02d}.{year}"
+                                    " ({tz})."
+                                ).format(day=day, month=month, year=year, tz=tz),
+                                ephemeral=True,
+                            )
+                        else:
+                            return await interaction.followup.send(
+                                _("Dein Geburtstag ist am {day:02d}.{month:02d}. ({tz}).").format(
+                                    day=day, month=month, tz=tz
+                                ),
+                                ephemeral=True,
+                            )
+                else:
+                    if user:
+                        return await interaction.followup.send(
+                            _(
+                                "❌ Der Benutzer {mention} hat noch keinen Geburtstag"
+                                " registriert."
+                            ).format(mention=user.mention),
+                            ephemeral=True,
+                        )
+                    else:
+                        return await interaction.followup.send(
+                            _("❌ Du hast noch keinen Geburtstag registriert."),
+                            ephemeral=True,
+                        )
 
     @app_commands.command(
         name=app_commands.locale_str("cmd_birthday_list_name"),
@@ -318,109 +354,115 @@ class BirthdayCommands(commands.Cog, name="BirthdayCommands"):
     async def birthday_list(self, interaction: discord.Interaction):
         if interaction.guild is None:
             return await interaction.response.send_message("❌ Only possible on a server.", ephemeral=False)
+        lang = (
+            self.bot.guild_configs.get(interaction.guild_id, {}).get("lang", "en")
+        )
+        _ = translator.get_translation(lang)
+
         try:
-            lang = (
-                self.bot.guild_configs.get(interaction.guild_id, {}).get("lang", "en")
-            )
-            _ = translator.get_translation(lang)
-
             await interaction.response.defer()
-            embed_color = self.bot.guild_configs.get(interaction.guild_id, {}).get(
-                "config_embed_color", 0x3AAA06
-            )
+        except discord.InteractionResponded:
+            pass
+        except discord.NotFound:
+            pass
+        except Exception as e:
+            log(f"Failed to defer interaction in birthday_list: {e}", 'ERROR')
 
-            month_names = {
-                1: _("Januar"),
-                2: _("Februar"),
-                3: _("März"),
-                4: _("April"),
-                5: _("Mai"),
-                6: _("Juni"),
-                7: _("Juli"),
-                8: _("August"),
-                9: _("September"),
-                10: _("Oktober"),
-                11: _("November"),
-                12: _("Dezember"),
-            }
+        embed_color = self.bot.guild_configs.get(interaction.guild_id, {}).get(
+            "config_embed_color", 0x3AAA06
+        )
 
-            try:
-                async with self.bot.db_pool.acquire() as conn:
-                    async with conn.cursor() as cursor:
-                        await cursor.execute(
-                            """SELECT user_id, month, day, year, timezone
-                               FROM birthdays
-                               WHERE guild_id = %s
-                               ORDER BY month, day""",
-                            (interaction.guild_id,),
-                        )
-                        rows = await cursor.fetchall()
+        month_names = {
+            1: _("Januar"),
+            2: _("Februar"),
+            3: _("März"),
+            4: _("April"),
+            5: _("Mai"),
+            6: _("Juni"),
+            7: _("Juli"),
+            8: _("August"),
+            9: _("September"),
+            10: _("Oktober"),
+            11: _("November"),
+            12: _("Dezember"),
+        }
 
-                if not rows:
-                    await interaction.followup.send(
-                        _("⚠️ Es sind noch keine Geburtstage registriert."), ephemeral=True
+        try:
+            async with self.bot.db_pool.acquire() as conn:
+                async with conn.cursor() as cursor:
+                    await cursor.execute(
+                        """SELECT user_id, month, day, year, timezone
+                           FROM birthdays
+                           WHERE guild_id = %s""",
+                        (interaction.guild_id,),
                     )
-                    return
+                    rows = await cursor.fetchall()
 
-                months_dict = {}
+            if not rows:
+                await interaction.followup.send(
+                    _("⚠️ Es sind noch keine Geburtstage registriert."), ephemeral=True
+                )
+                return
 
-                for user_id, month, day, birth_year, tz_name in rows:
-                    name = f"<@{user_id}>"
+            birthdays = []
 
-                    age_info = ""
-                    if birth_year and birth_year > 0:
-                        try:
-                            tz = pytz.timezone(tz_name or "Europe/Berlin")
-                            today_tz = datetime.now(tz)
-                            age = today_tz.year - birth_year
-                            age_info = f" ({age} " + _("Jahre") + ")"
-                        except Exception:
-                            pass
+            for user_id, encrypted_month, encrypted_day, encrypted_birth_year, encrypted_tz_name in rows:
+                try:
+                    month = int(encryption_manager.decrypt(encrypted_month))
+                    day = int(encryption_manager.decrypt(encrypted_day))
+                    birth_year = int(encryption_manager.decrypt(encrypted_birth_year)) if encrypted_birth_year else None
+                    tz_name = encryption_manager.decrypt(encrypted_tz_name)
+                except Exception:
+                    month = int(encrypted_month)
+                    day = int(encrypted_day)
+                    birth_year = int(encrypted_birth_year) if encrypted_birth_year else None
+                    tz_name = encrypted_tz_name
+                birthdays.append((month, day, user_id, birth_year, tz_name))
 
-                    tz_display = (
-                        f" `[{tz_name}]`" if tz_name and tz_name != "Europe/Berlin" else ""
-                    )
-                    year_display = f".{birth_year}" if birth_year else ""
+            months_dict = {}
+            for month, day, user_id, birth_year, tz_name in sorted(birthdays):
+                name = f"<@{user_id}>"
+                age_info = ""
+                if birth_year and birth_year > 0:
+                    try:
+                        tz = pytz.timezone(tz_name or "Europe/Berlin")
+                        today_tz = datetime.now(tz)
+                        age = today_tz.year - birth_year
+                        age_info = f" ({age} " + _("Jahre") + ")"
+                    except (pytz.UnknownTimeZoneError, TypeError) as e:
+                        log(f"Invalid birthday timezone for user {user_id}: {tz_name!r} ({e})", 'WARNING')
 
-                    entry = (
-                        f"• **{day:02d}.{month:02d}{year_display}** -"
-                        f" {name}{age_info}{tz_display}"
-                    )
+                tz_display = (
+                    f" `[{tz_name}]`" if tz_name and tz_name != "Europe/Berlin" else ""
+                )
+                year_display = f".{birth_year}" if birth_year else ""
 
-                    if month not in months_dict:
-                        months_dict[month] = []
-                    months_dict[month].append(entry)
+                entry = (
+                    f"• **{day:02d}.{month:02d}{year_display}** -"
+                    f" {name}{age_info}{tz_display}"
+                )
 
-                pages = []
-                title = f"📅 {_('Geburtstagskalender')}"
+                if month not in months_dict:
+                    months_dict[month] = []
+                months_dict[month].append(entry)
 
-                current_embed = discord.Embed(title=title, color=embed_color)
-                current_size = len(title)
+            pages = []
+            title = f"📅 {_('Geburtstagskalender')}"
 
-                for m_num in range(1, 13):
-                    if m_num not in months_dict:
-                        continue
+            current_embed = discord.Embed(title=title, color=embed_color)
+            current_size = len(title)
 
-                    entries = months_dict[m_num]
-                    field_name = f"▫️ {month_names[m_num]}"
-                    current_value_lines = []
+            for m_num in range(1, 13):
+                if m_num not in months_dict:
+                    continue
 
-                    for entry in entries:
-                        test_val = "\n".join(current_value_lines + [entry])
-                        if len(test_val) > 1024:
-                            f_val = "\n".join(current_value_lines)
-                            if current_size + len(field_name) + len(f_val) > 5500:
-                                pages.append(current_embed)
-                                current_embed = discord.Embed(title=title, color=embed_color)
-                                current_size = len(title)
+                entries = months_dict[m_num]
+                field_name = f"▫️ {month_names[m_num]}"
+                current_value_lines = []
 
-                            current_embed.add_field(name=field_name, value=f_val, inline=False)
-                            current_size += len(field_name) + len(f_val)
-                            current_value_lines = [entry]
-                        else:
-                            current_value_lines.append(entry)
-
-                    if current_value_lines:
+                for entry in entries:
+                    test_val = "\n".join(current_value_lines + [entry])
+                    if len(test_val) > 1024:
                         f_val = "\n".join(current_value_lines)
                         if current_size + len(field_name) + len(f_val) > 5500:
                             pages.append(current_embed)
@@ -429,27 +471,38 @@ class BirthdayCommands(commands.Cog, name="BirthdayCommands"):
 
                         current_embed.add_field(name=field_name, value=f_val, inline=False)
                         current_size += len(field_name) + len(f_val)
+                        current_value_lines = [entry]
+                    else:
+                        current_value_lines.append(entry)
 
-                if len(current_embed.fields) > 0:
-                    pages.append(current_embed)
+                if current_value_lines:
+                    f_val = "\n".join(current_value_lines)
+                    if current_size + len(field_name) + len(f_val) > 5500:
+                        pages.append(current_embed)
+                        current_embed = discord.Embed(title=title, color=embed_color)
+                        current_size = len(title)
 
-                if not pages:
-                    await interaction.followup.send(
-                        _("⚠️ Es sind noch keine Geburtstage registriert."), ephemeral=True
-                    )
-                    return
+                    current_embed.add_field(name=field_name, value=f_val, inline=False)
+                    current_size += len(field_name) + len(f_val)
 
-                if len(pages) == 1:
-                    await interaction.followup.send(embed=pages[0])
-                else:
-                    view = BirthdayPaginatorView(pages=pages, author_id=interaction.user.id)
-                    await interaction.followup.send(embed=pages[0], view=view)
+            if len(current_embed.fields) > 0:
+                pages.append(current_embed)
 
-            except Exception as e:
-                pass
+            if not pages:
+                await interaction.followup.send(
+                    _("⚠️ Es sind noch keine Geburtstage registriert."), ephemeral=True
+                )
+                return
+
+            if len(pages) == 1:
+                await interaction.followup.send(embed=pages[0])
+            else:
+                view = BirthdayPaginatorView(pages=pages, author_id=interaction.user.id)
+                await interaction.followup.send(embed=pages[0], view=view)
 
         except Exception as e:
-            await unknown_error(interaction.client, interaction, str(e))
+            log(f"Error building birthday list for guild {interaction.guild_id}: {e}", 'ERROR')
+            raise
 
 async def setup(bot):
     await bot.add_cog(BirthdayCommands(bot))

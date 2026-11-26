@@ -11,6 +11,7 @@ import os
 import random
 
 from utils.babel import translator
+from utils.encryption import encryption_manager
 
 from utils.logger import log
 
@@ -235,7 +236,7 @@ async def generate_birthday_image(
         if banner_config is None:
             banner_config = {}
             if bot and guild_id:
-                await bot.load_bot_config(bot, guild_id)
+                await load_bot_config(bot, guild_id)
                 config = bot.guild_configs.get(guild_id, {})
                 banner_config = {
                     "text_position_v": config.get("banner_text_position_v", "center"),
@@ -422,12 +423,21 @@ class BirthdayCheckTask(commands.Cog):
                         (guild.id,),
                     )
                     rows = await cursor.fetchall()
-                    for user_id, month, day, tz_name in rows:
+                    for user_id, encrypted_month, encrypted_day, encrypted_tz_name in rows:
                         try:
+                            try:
+                                month = int(encryption_manager.decrypt(encrypted_month))
+                                day = int(encryption_manager.decrypt(encrypted_day))
+                                tz_name = encryption_manager.decrypt(encrypted_tz_name)
+                            except Exception:
+                                month = int(encrypted_month)
+                                day = int(encrypted_day)
+                                tz_name = encrypted_tz_name
+
                             tz = pytz.timezone(tz_name or "Europe/Berlin")
                             now_tz = datetime.now(tz)
 
-                         
+
                             if (
                                 now_tz.month == month
                                 and now_tz.day == day
@@ -470,10 +480,17 @@ class BirthdayCheckTask(commands.Cog):
                             )
                             row = await cursor.fetchone()
                             if row:
-                                if row[0]:
-                                    birth_year = row[0]
-                                if row[1]:
-                                    user_tz_name = row[1]
+                                encrypted_year, encrypted_tz = row
+                                try:
+                                    if encrypted_year:
+                                        birth_year = int(encryption_manager.decrypt(encrypted_year))
+                                    if encrypted_tz:
+                                        user_tz_name = encryption_manager.decrypt(encrypted_tz)
+                                except Exception:
+                                    if encrypted_year:
+                                        birth_year = int(encrypted_year)
+                                    if encrypted_tz:
+                                        user_tz_name = encrypted_tz
 
                     age_str = ""
                     message_type = "no_age"

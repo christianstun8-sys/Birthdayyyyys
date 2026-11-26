@@ -576,7 +576,7 @@ msgstr "Заголовок зображення без віку (%username)"
 #: cogs/config_commands.py:672
 #, python-format
 msgid "Bild-Titel mit Alter (%age, %username)"
-msgstr "Заголовок зображення з віком (%age, %username)"
+msgstr "Заголовок з віком (%age, %username)"
 
 #: cogs/config_commands.py:681
 #, python-format

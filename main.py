@@ -27,7 +27,7 @@ FEATURES = {
 }
 
 # --- BETA MANAGEMENT ---
-beta = False
+beta = True
 debug  = False
 
 if beta:
@@ -79,17 +79,31 @@ class BirthdayBot(commands.Bot):
 
         log("Connecting to database...")
         try:
+            ssl_context = None
+            cert_path = os.getenv('ENCRYPTION_CERTIFICATE_FILE_PATH')
+
+            if cert_path and os.path.exists(cert_path):
+                import ssl
+                ssl_context = ssl.create_default_context(cafile=cert_path)
+                ssl_context.check_hostname = False
+                ssl_context.verify_mode = ssl.CERT_REQUIRED
+                log(f"SSL enabled with certificate: {cert_path}")
+
             self.db_pool: aiomysql.Pool = await aiomysql.create_pool(
                 host=os.getenv("DB_HOST"),
                 user=os.getenv("DB_USER_NAME"),
                 db=os.getenv("DB_NAME"),
-                port=int(os.getenv("DB_PORT")),
+                port=int(os.getenv("DB_PORT", 3306)),
                 password=os.getenv("DB_PASSWORD"),
-                autocommit=True
+                autocommit=True,
+                ssl=ssl_context,
+                connect_timeout=30
             )
             log("Database connected successfully!")
         except Exception as e:
             log(f"Database connection error: {e}", 'ERROR')
+            log("Bot cannot start without database connection. Exiting.", 'ERROR')
+            raise SystemExit(1)
 
         log("Starting cog loading...")
         done = True
