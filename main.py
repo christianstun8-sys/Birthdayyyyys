@@ -163,7 +163,7 @@ class BirthdayBot(commands.Bot):
         await load_all_guild_configs(self)
 
         if not beta and FEATURES['topgg'] and FEATURES['topgg_token']:
-            self.topgg = topgg.DBLClient(self, FEATURES['topgg_token'])
+            self.topgg = topgg.ProjectClient(FEATURES['topgg_token'])
             self.update_stats.start()
             log("TopGG statistics enabled.")
         else:
@@ -255,7 +255,8 @@ class BirthdayBot(commands.Bot):
             return
 
         try:
-            await self.topgg.post_guild_count()
+            async with self.topgg as client:
+                await client.post_metrics(topgg.DiscordBotMetrics(server_count=len(self.guilds)))
         except Exception as e:
             log(f"Error sending server count to Top.gg: {e}", 'ERROR')
 
