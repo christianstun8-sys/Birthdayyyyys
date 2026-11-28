@@ -237,8 +237,8 @@ class TempVoice(commands.Cog):
                     await member.move_to(new_voice_channel)
 
                     overwrites = {
-                        guild.default_role: discord.PermissionOverwrite(read_messages=False),
-                        member: discord.PermissionOverwrite(read_messages=True, send_messages=True)
+                        guild.default_role: discord.PermissionOverwrite(view_channel=False),
+                        member: discord.PermissionOverwrite(view_channel=True, send_messages=True)
                     }
 
                     text_channel = await category.create_text_channel(

@@ -1,9 +1,12 @@
 import discord
-import main
+from typing import TYPE_CHECKING
 from utils.babel import translator
 from utils.logger import log
 
-async def unknown_error(bot: main.BirthdayBot, interaction: discord.Interaction, error: str = None):
+if TYPE_CHECKING:
+    import main
+
+async def unknown_error(bot: 'main.BirthdayBot', interaction: discord.Interaction, error: str = None):
     guild = interaction.guild if interaction.guild else None
     if guild:
         guild_id = guild.id
@@ -36,7 +39,7 @@ async def unknown_error(bot: main.BirthdayBot, interaction: discord.Interaction,
         except Exception:
             pass
 
-async def permission_error(guild: discord.Guild, bot: main.BirthdayBot, interaction, permission: str):
+async def permission_error(guild: discord.Guild, bot: 'main.BirthdayBot', interaction, permission: str):
     guild_id = guild.id
     guild_name = guild.name if guild else "Unknown Guild"
     user = interaction.user if interaction else None
@@ -65,7 +68,7 @@ async def permission_error(guild: discord.Guild, bot: main.BirthdayBot, interact
         except Exception:
             pass
 
-async def bot_permission_error(guild: discord.Guild, bot: main.BirthdayBot, interaction, permission: str):
+async def bot_permission_error(guild: discord.Guild, bot: 'main.BirthdayBot', interaction, permission: str):
     guild_id = guild.id
     guild_name = guild.name if guild else "Unknown Guild"
 
@@ -92,7 +95,7 @@ async def bot_permission_error(guild: discord.Guild, bot: main.BirthdayBot, inte
         except Exception:
             pass
 
-async def not_found_error(guild: discord.Guild, bot: main.BirthdayBot, interaction, item: str):
+async def not_found_error(guild: discord.Guild, bot: 'main.BirthdayBot', interaction, item: str):
     guild_id = guild.id
     guild_name = guild.name if guild else "Unknown Guild"
     user = interaction.user if interaction else None

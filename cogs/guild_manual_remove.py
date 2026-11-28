@@ -35,7 +35,7 @@ class ManualGuildRemover(commands.Cog):
             try:
                 owner = guild.owner
                 if not owner:
-                    owner = await guild.fetch_member(guild.owner_id)
+                    owner = await self.bot.fetch_user(guild.owner_id)
                 await owner.send(embed=embed)
             except (discord.Forbidden, discord.HTTPException):
                 await ctx.reply("⚠️ Nachricht konnte weder im Server noch per DM an den Owner gesendet werden. Bot verlässt den Server trotzdem.")

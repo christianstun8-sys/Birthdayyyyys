@@ -214,7 +214,7 @@ class OpenTicketView(discord.ui.View):
 
         overwrites_to_update = {}
         for target, permissions in channel.overwrites.items():
-            is_team_or_bot = isinstance(target, discord.Role) and target.id == team_role_id or target.id == interaction.guild.me.id
+            is_team_or_bot = (isinstance(target, discord.Role) and target.id == team_role_id or target.id == interaction.guild.me.id)
             if not is_team_or_bot and permissions.send_messages:
                 overwrites_to_update[target] = discord.PermissionOverwrite(
                     send_messages=False,

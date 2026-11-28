@@ -382,7 +382,6 @@ async def get_first_writable_channel(guild: discord.Guild):
 
 
 class BirthdayCheckTask(commands.Cog):
-
     def __init__(self, bot):
         self.bot = bot
 
@@ -627,13 +626,9 @@ class BirthdayCheckTask(commands.Cog):
                 row = await cursor.fetchone()
                 if row:
                     await cursor.execute("""DELETE FROM birthdays WHERE guild_id = %s AND user_id = %s""", (guild_id, member_id))
+                    await conn.commit()
 
 
 
 async def setup(bot):
-    bot.load_bot_config = load_bot_config
-    bot.generate_birthday_image = generate_birthday_image
-    bot.get_first_writable_channel = get_first_writable_channel
-    bot.load_all_guild_configs = load_all_guild_configs
-
     await bot.add_cog(BirthdayCheckTask(bot))

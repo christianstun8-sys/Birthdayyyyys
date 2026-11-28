@@ -6,12 +6,12 @@ from utils.logger import log
 
 class SetupGuideView(discord.ui.View):
     def __init__(self, bot, guild_id: int):
-        super().__init__(timeout=None)
         self.bot = bot
         self.guild_id = guild_id
         self.step = 1
         self.total_steps = 4
         self._ = translator.get_translation(bot.guild_configs.get(guild_id, {}).get("lang", "en"))
+        super().__init__(timeout=None)
         self.prev_button.label = self._("Zurück")
         self.next_button.label = self._("Weiter")
         self.config_button.label = self._("Konfiguration öffnen")
@@ -103,7 +103,7 @@ class SetupGuideView(discord.ui.View):
             log(f"Failed to defer interaction in config_button: {e}", 'ERROR')
 
         guild_id = interaction.guild.id
-        await self.bot.load_bot_config(guild_id)
+        await self.bot.load_bot_config(self.bot, guild_id)
         
         from cogs.config_commands import build_config_embed, MainConfigView
         embed = await build_config_embed(self.bot, guild_id)

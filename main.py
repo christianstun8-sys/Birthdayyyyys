@@ -53,7 +53,7 @@ def setup_directories():
 
     data_path = 'data'
     if not os.path.exists(os.path.join(data_path, 'birthday_background.jpg')):
-        log(f"'birthday_background.jpg' is missing in the directory'{data_path}'.", 'WARNING')
+        log(f"'birthday_background.jpg' is missing in the directory '{data_path}'.", 'WARNING')
     if not os.path.exists(os.path.join(data_path, 'arial.ttf')):
         log(f"'arial.ttf' is missing in the directory '{data_path}'.", "WARNING")
 
@@ -105,6 +105,13 @@ class BirthdayBot(commands.Bot):
             log("Bot cannot start without database connection. Exiting.", 'ERROR')
             raise SystemExit(1)
 
+        from cogs.birthday_check_task import load_bot_config, generate_birthday_image, get_first_writable_channel, load_all_guild_configs
+        self.load_bot_config = load_bot_config
+        self.generate_birthday_image = generate_birthday_image
+        self.get_first_writable_channel = get_first_writable_channel
+        self.load_all_guild_configs = load_all_guild_configs
+        log("Bot helper functions bound.")
+
         log("Starting cog loading...")
         done = True
         for filename in os.listdir('./cogs'):
@@ -137,7 +144,7 @@ class BirthdayBot(commands.Bot):
         if debug:
             try:
                 synced = await self.tree.sync()
-                log(f"Synchronised {len(synced)} slash comamnds.")
+                log(f"Synchronised {len(synced)} slash commands.")
             except Exception as e:
                 log(f"Error while synchronizing slash commands: {e}", 'ERROR')
 
@@ -163,7 +170,6 @@ class BirthdayBot(commands.Bot):
         await load_all_guild_configs(self)
 
         if not beta and FEATURES['topgg'] and FEATURES['topgg_token']:
-            self.topgg = topgg.ProjectClient(FEATURES['topgg_token'])
             self.update_stats.start()
             log("TopGG statistics enabled.")
         else:
@@ -251,11 +257,11 @@ class BirthdayBot(commands.Bot):
 
     @tasks.loop(minutes=30)
     async def update_stats(self):
-        if not hasattr(self, 'topgg') or self.topgg is None:
+        if not FEATURES['topgg_token']:
             return
 
         try:
-            async with self.topgg as client:
+            async with topgg.ProjectClient(FEATURES['topgg_token']) as client:
                 await client.post_metrics(topgg.DiscordBotMetrics(server_count=len(self.guilds)))
         except Exception as e:
             log(f"Error sending server count to Top.gg: {e}", 'ERROR')
@@ -266,7 +272,7 @@ class BirthdayBot(commands.Bot):
 
     async def close(self):
         if self.db_pool:
-            self.db_pool.close()
+            await self.db_pool.close()
             await self.db_pool.wait_closed()
 
 if __name__ == '__main__':

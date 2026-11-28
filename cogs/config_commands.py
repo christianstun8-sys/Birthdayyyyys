@@ -424,6 +424,15 @@ class ImageUploadModal(discord.ui.Modal):
         if not valid_file_type:
             return await interaction.followup.send(self._(f"Ein unbekannter Fehler ist aufgetreten. Bitte melde dich beim Support-Server."), ephemeral=True)
 
+        if attachment.width is None or attachment.height is None:
+            return await interaction.followup.send(
+                embed=discord.Embed(
+                    title=self._("Fehler beim Lesen des Bildes"),
+                    description=self._("Konnte die Bildabmessungen nicht ermitteln. Bitte versuche es mit einem anderen Bild."),
+                    color=discord.Color.red()
+                ),
+                ephemeral=True
+            )
         valid_size = is_valid_banner_resolution(attachment.width, attachment.height)
         if not valid_size:
             return await interaction.followup.send(
@@ -554,7 +563,7 @@ class NoAgeMessageModal(discord.ui.Modal):
             new_message,
             new_footer,
             'no_age',
-            self.show_profile_select.values[0] == "embed_avatar_true"
+            (self.show_profile_select.values and self.show_profile_select.values[0] == "embed_avatar_true")
 
         )
 
@@ -742,7 +751,7 @@ class ConfigColorModal(discord.ui.Modal):
     async def on_submit(self, interaction: discord.Interaction):
         lang = self.bot.guild_configs.get(self.guild_id, {}).get("lang", "en")
         _ = translator.get_translation(lang)
-        await self.bot.load_bot_config( self.guild_id)
+        await self.bot.load_bot_config(self.bot, self.guild_id)
 
         new_color_str = self.color_input.value.strip().replace("#", "")
         if not (len(new_color_str) == 6 and all(c in "0123456789abcdefABCDEF" for c in new_color_str)):
@@ -989,7 +998,7 @@ class LanguageConfigView(discord.ui.View):
             await db.commit()
 
         self.bot.guild_configs[self.guild_id]["lang"] = lang_code
-        await self.bot.load_bot_config( self.guild_id)
+        await self.bot.load_bot_config(self.bot, self.guild_id)
 
         _ = translator.get_translation(lang_code)
 
@@ -1168,7 +1177,7 @@ class ConfigSelect(discord.ui.Select):
         )
 
     async def callback(self, interaction: discord.Interaction):
-        await self.bot.load_bot_config( self.guild_id)
+        await self.bot.load_bot_config(self.bot, self.guild_id)
         selected = self.values[0]
 
         if selected == "set_channel":
@@ -1199,14 +1208,14 @@ class ConfigSelect(discord.ui.Select):
             await self.view.manage_custom_images(interaction)
 
 class MainConfigView(discord.ui.View):
-    def __init__(self, bot: commands.Bot, guild_id: int):
+    def __init__(self, bot, guild_id: int):
         super().__init__(timeout=None)
         self.bot = bot
         self.guild_id = guild_id
         self.add_item(ConfigSelect(bot, guild_id))
 
     async def toggle_image(self, interaction: discord.Interaction):
-        await self.bot.load_bot_config( self.guild_id)
+        await self.bot.load_bot_config(self.bot, self.guild_id)
         current_config = self.bot.guild_configs.get(self.guild_id, {})
         new_status = not current_config.get("birthday_image_enabled", False)
 
@@ -1228,7 +1237,7 @@ class MainConfigView(discord.ui.View):
         )
 
     async def color_button(self, interaction: discord.Interaction):
-        await self.bot.load_bot_config( self.guild_id)
+        await self.bot.load_bot_config(self.bot, self.guild_id)
         current_color = self.bot.guild_configs[self.guild_id].get("config_embed_color", 0x45a6c9)
         await interaction.response.send_modal(
             ConfigColorModal(self.bot, current_color, self.guild_id)
@@ -1243,12 +1252,12 @@ class MainConfigView(discord.ui.View):
         await interaction.response.send_modal(WithAgeMessageModal(self.bot, settings, self.guild_id))
 
     async def set_alerts(self, interaction: discord.Interaction):
-        await self.bot.load_bot_config( self.guild_id)
+        await self.bot.load_bot_config(self.bot, self.guild_id)
         await interaction.response.send_modal(AlertsConfigModal(self.bot, self.guild_id))
 
     async def send_language_panel(self, interaction: discord.Interaction):
         _ = translator.get_translation(self.bot.guild_configs.get(self.guild_id, {}).get("lang", "en"))
-        await self.bot.load_bot_config( self.guild_id)
+        await self.bot.load_bot_config(self.bot, self.guild_id)
         current_config = self.bot.guild_configs.get(self.guild_id, {})
         langembed = discord.Embed(
             title=_("🌍 Sprache"),
@@ -1259,12 +1268,12 @@ class MainConfigView(discord.ui.View):
         await interaction.response.send_message(embed=langembed, view=LanguageConfigView(self.bot, self.guild_id), ephemeral=True)
 
     async def set_time(self, interaction: discord.Interaction):
-        await self.bot.load_bot_config( self.guild_id)
+        await self.bot.load_bot_config(self.bot, self.guild_id)
         current_time = self.bot.guild_configs[self.guild_id].get("message_time", "08:00")
         await interaction.response.send_modal(MessageTimeModal(self.bot, current_time, self.guild_id))
 
     async def manage_banner_design(self, interaction: discord.Interaction):
-        await self.bot.load_bot_config( self.guild_id)
+        await self.bot.load_bot_config(self.bot, self.guild_id)
         current_color = self.bot.guild_configs.get(self.guild_id, {}).get("config_embed_color", 0x45a6c9)
         view = BannerCustomizationView(self.bot, self.guild_id)
         await interaction.response.send_message(embed=None, view=view, ephemeral=True)
@@ -1323,7 +1332,7 @@ class ConfigCommands(commands.Cog, name="ConfigCommands"):
             return
 
         guild_id = interaction.guild.id
-        await self.bot.load_bot_config( guild_id)
+        await self.bot.load_bot_config(self.bot, guild_id)
 
         embed = await build_config_embed(interaction.client, interaction.guild.id)
 
@@ -1364,7 +1373,7 @@ class ConfigCommands(commands.Cog, name="ConfigCommands"):
             log(f"Failed to defer interaction in test_birthday_message: {e}", 'ERROR')
 
         guild_id = interaction.guild.id
-        await self.bot.load_bot_config( guild_id)
+        await self.bot.load_bot_config(self.bot, guild_id)
         current_config = self.bot.guild_configs.get(guild_id, {})
         user = user_to_test if user_to_test else interaction.user
         configured_channel_id = current_config.get("birthday_channel_id")
@@ -1830,7 +1839,7 @@ class BannerCustomizationView(discord.ui.LayoutView):
         avatar_val = get_select_value(self.avatar_activated_select)
         text_val = get_select_value(self.text_activated_select)
 
-        await self.bot.load_bot_config( self.guild_id)
+        await self.bot.load_bot_config(self.bot, self.guild_id)
         current_config = self.bot.guild_configs.get(self.guild_id, {})
         lang = current_config.get("lang", "de")
         _ = translator.get_translation(lang)
@@ -1878,7 +1887,7 @@ class BannerCustomizationView(discord.ui.LayoutView):
         await interaction.response.send_modal(modal)
 
     async def save_settings(self, interaction: discord.Interaction):
-        await self.bot.load_bot_config( self.guild_id)
+        await self.bot.load_bot_config(self.bot, self.guild_id)
         current_config = self.bot.guild_configs.get(self.guild_id, {})
 
         settings = {
