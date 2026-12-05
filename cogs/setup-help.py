@@ -102,7 +102,7 @@ class SetupGuideView(discord.ui.View):
         except Exception as e:
             log(f"Failed to defer interaction in config_button: {e}", 'ERROR')
 
-        guild_id = interaction.guild.id
+        guild_id = self.guild_id
         await self.bot.load_bot_config(self.bot, guild_id)
         
         from cogs.config_commands import build_config_embed, MainConfigView

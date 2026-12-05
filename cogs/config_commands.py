@@ -215,6 +215,16 @@ async def build_config_embed(bot, guild_id: int, l: str = None):
 
     return embed
 
+async def send_updated_config_panel(interaction: discord.Interaction, bot, guild_id: int):
+    embed = await build_config_embed(bot, guild_id)
+    view = MainConfigView(bot, guild_id)
+    if interaction.message is not None:
+        try:
+            await interaction.message.edit(embed=embed, view=view)
+        except (discord.Forbidden, discord.NotFound):
+            pass
+    await interaction.followup.send(embed=embed, view=view, ephemeral=True)
+
 def is_valid_banner_resolution(width: int, height: int, tolerance: float = 0.15) -> bool:
     if not width or not height or width <= 0 or height <= 0:
         return False
@@ -470,12 +480,13 @@ class MessageTimeModal(discord.ui.Modal):
         lang = self.bot.guild_configs.get(self.guild_id, {}).get("lang", "en")
         _ = translator.get_translation(lang)
         guild_id = interaction.guild.id
+        await interaction.response.defer(ephemeral=True)
         try:
             time_obj = datetime.strptime(self.time_input.value, "%H:%M").time()
             formatted_time_str = time_obj.strftime("%H:%M")
 
         except ValueError:
-            return await interaction.response.send_message(
+            return await interaction.followup.send(
                 _("❌ Die Eingabe {input} ist keine gültige Zeit.").format(input=self.time_input.value), ephemeral=True
             )
 
@@ -488,8 +499,7 @@ class MessageTimeModal(discord.ui.Modal):
             await db.commit()
 
         self.bot.guild_configs[guild_id]["message_time"] = formatted_time_str
-        embed = await build_config_embed(interaction.client, interaction.guild.id)
-        return await interaction.response.edit_message(embed=embed, view=MainConfigView(interaction.client, guild_id))
+        return await send_updated_config_panel(interaction, self.bot, guild_id)
 
 class NoAgeMessageModal(discord.ui.Modal):
     def __init__(self, bot, current_settings: list, guild_id: int):
@@ -751,11 +761,12 @@ class ConfigColorModal(discord.ui.Modal):
     async def on_submit(self, interaction: discord.Interaction):
         lang = self.bot.guild_configs.get(self.guild_id, {}).get("lang", "en")
         _ = translator.get_translation(lang)
+        await interaction.response.defer(ephemeral=True)
         await self.bot.load_bot_config(self.bot, self.guild_id)
 
         new_color_str = self.color_input.value.strip().replace("#", "")
         if not (len(new_color_str) == 6 and all(c in "0123456789abcdefABCDEF" for c in new_color_str)):
-            return await interaction.response.send_message(_("Ungültiger Hex-Code."), ephemeral=True)
+            return await interaction.followup.send(_("Ungültiger Hex-Code."), ephemeral=True)
 
         new_color = int(new_color_str, 16)
 
@@ -786,7 +797,7 @@ class ConfigColorModal(discord.ui.Modal):
             await db.commit()
 
         self.bot.guild_configs[self.guild_id]["config_embed_color"] = new_color
-        await interaction.response.edit_message(embed=await build_config_embed(interaction.client, interaction.guild.id), view=MainConfigView(interaction.client, interaction.guild.id))
+        return await send_updated_config_panel(interaction, self.bot, self.guild_id)
 
 class ChannelConfigModal(discord.ui.Modal):
     def __init__(self, bot: commands.Bot, guild_id: int):
@@ -814,15 +825,16 @@ class ChannelConfigModal(discord.ui.Modal):
     async def on_submit(self, interaction: discord.Interaction):
         lang = self.bot.guild_configs.get(self.guild_id, {}).get("lang", "en")
         _ = translator.get_translation(lang)
+        await interaction.response.defer(ephemeral=True)
         try:
             channel = await interaction.guild.fetch_channel(self.channel_select.values[0].id)
         except discord.Forbidden:
-            return await interaction.response.send_message(_("❌ Ich habe keine Berechtigung, auf den konfigurierten Kanal zuzugreifen."), ephemeral=True)
+            return await interaction.followup.send(_("❌ Ich habe keine Berechtigung, auf den konfigurierten Kanal zuzugreifen."), ephemeral=True)
         guild_id = interaction.guild.id
         perms = channel.permissions_for(interaction.guild.me).send_messages
 
         if not perms:
-            return await interaction.response.send_message(_("❌ Ich kann keine Nachrichten in dem ausgewählten Kanal schreiben."), ephemeral=True)
+            return await interaction.followup.send(_("❌ Ich kann keine Nachrichten in dem ausgewählten Kanal schreiben."), ephemeral=True)
 
         async with self.bot.db_pool.acquire() as db:
             async with db.cursor() as cur:
@@ -832,11 +844,7 @@ class ChannelConfigModal(discord.ui.Modal):
                 )
             await db.commit()
         self.bot.guild_configs[guild_id]["birthday_channel_id"] = channel.id
-        new_embed = await build_config_embed(interaction.client, interaction.guild.id)
-        await interaction.response.edit_message(
-            embed=new_embed,
-            view=MainConfigView(self.bot, self.guild_id)
-        )
+        return await send_updated_config_panel(interaction, self.bot, self.guild_id)
 
 class AlertsConfigModal(discord.ui.Modal):
     def __init__(self, bot: commands.Bot, guild_id: int):
@@ -863,23 +871,22 @@ class AlertsConfigModal(discord.ui.Modal):
     async def on_submit(self, interaction: discord.Interaction):
         lang = self.bot.guild_configs.get(self.guild_id, {}).get("lang", "en")
         _ = translator.get_translation(lang)
+        await interaction.response.defer(ephemeral=True)
 
         if not self.channel_select.values:
             await update_alerts_settings(self.bot, self.guild_id, 0)
-            return await interaction.response.edit_message(embed=await build_config_embed(self.bot, self.guild_id), view=MainConfigView(self.bot, self.guild_id))
+            return await send_updated_config_panel(interaction, self.bot, self.guild_id)
         try:
             channel = await interaction.guild.fetch_channel(self.channel_select.values[0].id)
         except discord.Forbidden:
-            return await interaction.response.send_message(_("❌ Ich habe keine Berechtigung, auf den konfigurierten Kanal zuzugreifen."), ephemeral=True)
+            return await interaction.followup.send(_("❌ Ich habe keine Berechtigung, auf den konfigurierten Kanal zuzugreifen."), ephemeral=True)
         perms = channel.permissions_for(interaction.guild.me).send_messages
 
         if not perms:
-            return await interaction.response.send_message(_("❌ Ich kann keine Nachrichten in dem ausgewählten Kanal schreiben."), ephemeral=True)
+            return await interaction.followup.send(_("❌ Ich kann keine Nachrichten in dem ausgewählten Kanal schreiben."), ephemeral=True)
 
         await update_alerts_settings(self.bot, self.guild_id, channel.id)
-        await interaction.response.edit_message(
-            embed=await build_config_embed(self.bot, self.guild_id),
-            view=MainConfigView(self.bot, self.guild_id))
+        return await send_updated_config_panel(interaction, self.bot, self.guild_id)
 
 class RoleConfigModal(discord.ui.Modal):
     def __init__(self, bot: commands.Bot, guild_id: int):
@@ -908,6 +915,7 @@ class RoleConfigModal(discord.ui.Modal):
         guild_id = self.guild_id
         lang = self.bot.guild_configs.get(guild_id, {}).get("lang", "en")
         _ = translator.get_translation(lang)
+        await interaction.response.defer(ephemeral=True)
 
         if not self.role_select.values:
             async with self.bot.db_pool.acquire() as db:
@@ -920,21 +928,20 @@ class RoleConfigModal(discord.ui.Modal):
 
             if guild_id in self.bot.guild_configs:
                 self.bot.guild_configs[guild_id]["birthday_role_id"] = 0
-            embed=await build_config_embed(interaction.client, interaction.guild.id)
-            return await interaction.response.edit_message(embed=embed, view=MainConfigView(interaction.client, interaction.guild.id))
+            return await send_updated_config_panel(interaction, self.bot, guild_id)
 
         selection = self.role_select.values[0]
 
         role = interaction.guild.get_role(selection.id) or await interaction.guild.fetch_role(selection.id)
 
         if role >= interaction.guild.me.top_role:
-            return await interaction.response.send_message(
+            return await interaction.followup.send(
                 _("⚠️ Ich kann die Rolle {role} nicht vergeben, da sie höher oder gleichrangig mit meiner eigenen Rolle ist.").format(role=role.mention),
                 ephemeral=True
             )
 
         if role.is_default():
-            return await interaction.response.send_message(
+            return await interaction.followup.send(
                 _("❌ Du kannst nicht die @everyone Rolle als Geburtstagsrolle setzen."),
                 ephemeral=True
             )
@@ -948,14 +955,8 @@ class RoleConfigModal(discord.ui.Modal):
             await db.commit()
 
         self.bot.guild_configs[guild_id]["birthday_role_id"] = role.id
-        current_config = self.bot.guild_configs[self.guild_id]
 
-        new_embed = await build_config_embed(interaction.client, interaction.guild.id)
-
-        await interaction.response.edit_message(
-            embed=new_embed,
-            view=MainConfigView(self.bot, self.guild_id)
-        )
+        return await send_updated_config_panel(interaction, self.bot, guild_id)
 
 class LanguageConfigView(discord.ui.View):
     def __init__(self, bot: commands.Bot, guild_id: int):
