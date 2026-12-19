@@ -52,37 +52,26 @@ class AlertCog(commands.Cog):
                         color_val = int(color_val.replace("#", ""), 16)
 
                     embed = discord.Embed(
-                        title="⚠️ Important Database Warning",
-                        description=(
-                            "Birthdayyyyys will be down for a short period of time, because of a database switch."
-                        ),
+                        title="📢 Update v6.4",
+                        description="Update v6.4 is out – what's changed?",
                         color=color_val
                     )
 
                     embed.add_field(
-                        name="💾 Database host gets discontinued",
-                        value=(
-                            "Birthdayyyyys currently uses the free service of Aiven for a secure and stable database hosting. "
-                            "Where's the problem? Well, the free tier of Aiven will be discontinued on the 21st December 2026. From this date, all information of the bot's database gets deleted."
-                          
-                        ),
+                        name="✨ New Feature",
+                        value="A new feature has been added: pings outside the embed. As Discord does not send pings within an embed as a notification to the person whose birthday it is, it is now possible to enable a ping in the message settings.",
                         inline=False
                     )
 
                     embed.add_field(
-                        name="🤔 What now?",
-                        value=(
-                            "I will transfer all data to a private database, which means, that Birthdayyyyys will not depend on any third-party service anymore. "
-                            "The transfer will be on the 7th Nov (tomorrow) at 11am (UTC). At this time, the bot will be offline and will neither respond to any commands nor announce any birthdays. The end of the downtake is unknown so far."
-                        ),
+                        name="🐛 Bug Fixes",
+                        value="A bug has also been fixed that occurred when using the setup guide in DMs, particularly when using the button to open the config. This button no longer exists, as it is irrelevant anyway.",
                         inline=False
                     )
 
                     embed.add_field(
-                        name="❓ Will my data be safe?!",
-                        value=(
-                            "Yes, your data from the start of the downtake will be completely fine. Should you still encounter any data leaks, please contact me on the support server. "
-                        ),
+                        name="📝 Improvements",
+                        value="Apart from that, there have been a few grammatical improvements. If you spot any errors, please let me know!",
                         inline=False
                     )
 
