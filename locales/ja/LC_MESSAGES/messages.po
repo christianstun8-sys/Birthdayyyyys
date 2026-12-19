@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-03 21:42+0100\n"
+"POT-Creation-Date: 2026-12-19 15:11+0100\n"
 "PO-Revision-Date: 2026-10-14 14:21+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: ja <LL@li.org>\n"
@@ -16,207 +16,206 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: eventmessages.py:25
+#: eventmessages.py:30
 msgid "⚠️ Unbekannter Fehler"
 msgstr "⚠️ 不明なエラー"
 
-#: cogs/birthday_commands.py:442 cogs/config_commands.py:425
-#: eventmessages.py:26
+#: cogs/config_commands.py:430 eventmessages.py:31
 msgid ""
 "Ein unbekannter Fehler ist aufgetreten. Bitte melde dich beim Support-"
 "Server."
 msgstr "不明なエラーが発生しました。サポートサーバーまでご連絡ください。"
 
-#: eventmessages.py:53
+#: eventmessages.py:58
 msgid "⚠️ Fehlende Berechtigung"
 msgstr "⚠️ 権限がありません"
 
-#: eventmessages.py:54
+#: eventmessages.py:59
 msgid "Du hast nicht die erforderliche Berechtigung für diese Aktion."
 msgstr "この操作を実行する権限がありません。"
 
-#: eventmessages.py:80
+#: eventmessages.py:85
 msgid "⚠️ Bot fehlt Berechtigung"
 msgstr "⚠️ ボットの権限が不足しています"
 
-#: eventmessages.py:81
+#: eventmessages.py:86
 msgid ""
 "Der Bot hat nicht die erforderliche Berechtigung für diese Aktion. Bitte "
 "überprüfe die Bot-Rolle."
 msgstr "ボットにこの操作を実行するための必要な権限がありません。ボットのロールを確認してください。"
 
-#: eventmessages.py:109
+#: eventmessages.py:114
 msgid "⚠️ Nicht gefunden"
 msgstr "⚠️ 見つかりません"
 
-#: cogs/birthday_check_task.py:492 cogs/config_commands.py:59
+#: cogs/birthday_check_task.py:509 cogs/config_commands.py:59
 #, python-format
 msgid "🎉 Herzlichen Glückwunsch zum Geburtstag, %username!"
 msgstr "🎉 %usernameさん、お誕生日おめでとうございます！"
 
-#: cogs/birthday_check_task.py:494 cogs/config_commands.py:61
+#: cogs/birthday_check_task.py:511 cogs/config_commands.py:61
 #, python-format
 msgid "🎂 Alles Gute zum %age Geburtstag, %username!"
 msgstr "🎂 %usernameさん、%age歳の誕生日おめでとうございます！"
 
-#: cogs/birthday_check_task.py:497 cogs/config_commands.py:65
+#: cogs/birthday_check_task.py:514 cogs/config_commands.py:65
 msgid "Bitte sende deine besten Wünsche an %mention!"
 msgstr "%mentionさんに温かいお祝いの言葉を送りましょう！"
 
-#: cogs/birthday_check_task.py:500 cogs/config_commands.py:67
+#: cogs/birthday_check_task.py:517 cogs/config_commands.py:67
 msgid "Lasst uns %mention zu seinem %age Geburtstag gratulieren!"
 msgstr "%mentionさんの%age歳の誕生日をみんなでお祝いしましょう！"
 
-#: cogs/birthday_check_task.py:504 cogs/config_commands.py:76
+#: cogs/birthday_check_task.py:521 cogs/config_commands.py:76
 msgid "Feiere schön!"
 msgstr "素敵なお祝いにしてください！"
 
-#: cogs/birthday_check_task.py:584
+#: cogs/birthday_check_task.py:613
 msgid "Geburtstagsrolle zugewiesen"
 msgstr "誕生日ロールを付与しました"
 
-#: cogs/birthday_check_task.py:597
+#: cogs/birthday_check_task.py:626
 msgid "Geburtstagsrolle entfernt (Geburtstag vorbei)"
 msgstr "誕生日ロールを解除しました（誕生日が終了しました）"
 
-#: cogs/birthday_commands.py:97 cogs/birthday_commands.py:196
-#: cogs/config_commands.py:1304 cogs/config_commands.py:1306
+#: cogs/birthday_commands.py:98 cogs/birthday_commands.py:212
+#: cogs/config_commands.py:1347 cogs/config_commands.py:1349
 msgid "⚠️ Du hast keine Berechtigung dazu."
 msgstr "⚠️ これを実行する権限がありません。"
 
-#: cogs/birthday_commands.py:102
+#: cogs/birthday_commands.py:103
 msgid "Ungültige Zeitzone! Bitte wähle eine aus der Liste."
 msgstr "無効なタイムゾーンです！リストから選択してください。"
 
-#: cogs/birthday_commands.py:110
+#: cogs/birthday_commands.py:111
 msgid "❌ Ungültiges Datum angegeben!"
 msgstr "❌ 無効な日付が指定されました！"
 
-#: cogs/birthday_commands.py:135
+#: cogs/birthday_commands.py:150
 #, python-brace-format
 msgid ""
 "✅ Der Geburtstag von {mention} wurde auf den {day:02d}.{month:02d}.{year} "
 "({timezone}) gesetzt!"
 msgstr "✅ {mention} の誕生日を {year}年{month:02d}月{day:02d}日（{timezone}）に設定しました！"
 
-#: cogs/birthday_commands.py:149
+#: cogs/birthday_commands.py:164
 #, python-brace-format
 msgid ""
 "✅ Der Geburtstag von {mention} wurde auf den {day:02d}.{month:02d} "
 "({timezone}) gesetzt!"
 msgstr "✅ {mention} の誕生日を {month:02d}月{day:02d}日（{timezone}）に設定しました！"
 
-#: cogs/birthday_commands.py:163
+#: cogs/birthday_commands.py:178
 #, python-brace-format
 msgid ""
 "✅ Dein Geburtstag wurde auf den {day:02d}.{month:02d}.{year} ({timezone}) "
 "gesetzt!"
 msgstr "✅ あなたの誕生日を {year}年{month:02d}月{day:02d}日（{timezone}）に設定しました！"
 
-#: cogs/birthday_commands.py:171
+#: cogs/birthday_commands.py:186
 #, python-brace-format
 msgid ""
 "✅ Dein Geburtstag wurde auf den {day:02d}.{month:02d}. ({timezone}) gesetzt!"
 msgstr "✅ あなたの誕生日を {month:02d}月{day:02d}日（{timezone}）に設定しました！"
 
-#: cogs/birthday_commands.py:211
+#: cogs/birthday_commands.py:236
 #, python-brace-format
 msgid "✅ Der Geburtstag von {mention} wurde gelöscht."
 msgstr "✅ {mention} の誕生日を削除しました。"
 
-#: cogs/birthday_commands.py:217
+#: cogs/birthday_commands.py:242
 msgid "✅ Dein Geburtstag wurde gelöscht."
 msgstr "✅ あなたの誕生日を削除しました。"
 
-#: cogs/birthday_commands.py:255
+#: cogs/birthday_commands.py:300
 #, python-brace-format
 msgid ""
 "Der Geburtstag von {mention} ist am {day:02d}.{month:02d}.{year} ({tz})."
 msgstr "{mention} の誕生日は {year}年{month:02d}月{day:02d}日（{tz}）です。"
 
-#: cogs/birthday_commands.py:269
+#: cogs/birthday_commands.py:314
 #, python-brace-format
 msgid "Der Geburtstag von {mention} ist am {day:02d}.{month:02d} ({tz})."
 msgstr "{mention} の誕生日は {month:02d}月{day:02d}日（{tz}）です。"
 
-#: cogs/birthday_commands.py:278
+#: cogs/birthday_commands.py:323
 #, python-brace-format
 msgid "Dein Geburtstag ist am {day:02d}.{month:02d}.{year} ({tz})."
 msgstr "あなたの誕生日は {day:02d}年{month:02d}月{year}日 ({tz}) です。"
 
-#: cogs/birthday_commands.py:285
+#: cogs/birthday_commands.py:330
 #, python-brace-format
 msgid "Dein Geburtstag ist am {day:02d}.{month:02d}. ({tz})."
 msgstr "あなたの誕生日は {month:02d}月{day:02d}日 ({tz}) です。"
 
-#: cogs/birthday_commands.py:294
+#: cogs/birthday_commands.py:339
 #, python-brace-format
 msgid "❌ Der Benutzer {mention} hat noch keinen Geburtstag registriert."
 msgstr "❌ ユーザー {mention} の誕生日はまだ登録されていません。"
 
-#: cogs/birthday_commands.py:301
+#: cogs/birthday_commands.py:346
 msgid "❌ Du hast noch keinen Geburtstag registriert."
 msgstr "❌ あなたの誕生日はまだ登録されていません。"
 
-#: cogs/birthday_commands.py:323
+#: cogs/birthday_commands.py:376
 msgid "Januar"
 msgstr "1月"
 
-#: cogs/birthday_commands.py:324
+#: cogs/birthday_commands.py:377
 msgid "Februar"
 msgstr "2月"
 
-#: cogs/birthday_commands.py:325
+#: cogs/birthday_commands.py:378
 msgid "März"
 msgstr "3月"
 
-#: cogs/birthday_commands.py:326
+#: cogs/birthday_commands.py:379
 msgid "April"
 msgstr "4月"
 
-#: cogs/birthday_commands.py:327
+#: cogs/birthday_commands.py:380
 msgid "Mai"
 msgstr "5月"
 
-#: cogs/birthday_commands.py:328
+#: cogs/birthday_commands.py:381
 msgid "Juni"
 msgstr "6月"
 
-#: cogs/birthday_commands.py:329
+#: cogs/birthday_commands.py:382
 msgid "Juli"
 msgstr "7月"
 
-#: cogs/birthday_commands.py:330
+#: cogs/birthday_commands.py:383
 msgid "August"
 msgstr "8月"
 
-#: cogs/birthday_commands.py:331
+#: cogs/birthday_commands.py:384
 msgid "September"
 msgstr "9月"
 
-#: cogs/birthday_commands.py:332
+#: cogs/birthday_commands.py:385
 msgid "Oktober"
 msgstr "10月"
 
-#: cogs/birthday_commands.py:333
+#: cogs/birthday_commands.py:386
 msgid "November"
 msgstr "11月"
 
-#: cogs/birthday_commands.py:334
+#: cogs/birthday_commands.py:387
 msgid "Dezember"
 msgstr "12月"
 
-#: cogs/birthday_commands.py:351 cogs/birthday_commands.py:428
+#: cogs/birthday_commands.py:403 cogs/birthday_commands.py:493
 msgid "⚠️ Es sind noch keine Geburtstage registriert."
 msgstr "⚠️ 登録されている誕生日はまだありません。"
 
-#: cogs/birthday_commands.py:366
+#: cogs/birthday_commands.py:431
 msgid "Jahre"
 msgstr "歳"
 
-#: cogs/birthday_commands.py:385
+#: cogs/birthday_commands.py:450
 msgid "Geburtstagskalender"
 msgstr "誕生日カレンダー"
 
@@ -356,8 +355,9 @@ msgstr "⚠️ Birthdayyyyys に「リンクの埋め込み」権限がありま
 msgid "❌ Birthdayyyyys hat die 'Attach Files' Berechtigung nicht."
 msgstr "❌ Birthdayyyyys に「ファイルを添付」権限がありません。"
 
-#: cogs/config_commands.py:178 cogs/config_commands.py:1552
-#: cogs/config_commands.py:1567
+#: cogs/config_commands.py:178 cogs/config_commands.py:560
+#: cogs/config_commands.py:656 cogs/config_commands.py:1603
+#: cogs/config_commands.py:1618
 msgid "Deaktiviert"
 msgstr "無効"
 
@@ -427,35 +427,45 @@ msgstr "⏰ 時刻"
 msgid "📣 Ankündigungen"
 msgstr "📣 アナウンス"
 
-#: cogs/config_commands.py:383
+#: cogs/config_commands.py:388
 msgid "🔧 Größe anpassen"
 msgstr "🔧 サイズ変更"
 
-#: cogs/config_commands.py:388
+#: cogs/config_commands.py:393
 msgid "👍 Überspringen"
 msgstr "👍 スキップ"
 
-#: cogs/config_commands.py:400
+#: cogs/config_commands.py:405
 msgid "✅ Bild wurde erfolgreich zugeschnitten und gespeichert!"
 msgstr "✅ 画像の切り抜きと保存が正常に完了しました！"
 
-#: cogs/config_commands.py:404
+#: cogs/config_commands.py:409
 msgid "✅ Bild wurde ohne Zuschneiden gespeichert!"
 msgstr "✅ 画像を切り抜かずに保存しました！"
 
-#: cogs/config_commands.py:411
+#: cogs/config_commands.py:416
 msgid "Bilddatei hochladen"
 msgstr "画像ファイルをアップロード"
 
-#: cogs/config_commands.py:418
+#: cogs/config_commands.py:423
 msgid "Bilder hochladen:"
 msgstr "画像をアップロード:"
 
-#: cogs/config_commands.py:431
+#: cogs/config_commands.py:435
+msgid "Fehler beim Lesen des Bildes"
+msgstr "画像の読み込み中にエラーが発生しました"
+
+#: cogs/config_commands.py:436
+msgid ""
+"Konnte die Bildabmessungen nicht ermitteln. Bitte versuche es mit einem "
+"anderen Bild."
+msgstr "画像サイズを取得できませんでした。別の画像でお試しください。"
+
+#: cogs/config_commands.py:445
 msgid "Falsches Bildformat!"
 msgstr "不正な画像フォーマットです！"
 
-#: cogs/config_commands.py:432
+#: cogs/config_commands.py:446
 #, python-brace-format
 msgid ""
 "Das Standard-Bildformat lautet `32:9` (z.B. 1920x540). Das Format deines "
@@ -465,331 +475,340 @@ msgstr ""
 "標準の画像フォーマットは `32:9` (例: 1920x540) です。あなたの画像のフォーマットは `{width}x{height}` "
 "です。これによりテキストや画像がずれる可能性があります。画像を自動で切り抜きますか、それともこのまま続行しますか？"
 
-#: cogs/config_commands.py:441
+#: cogs/config_commands.py:455
 msgid "✅ Datei wurde erfolgreich hochgeladen!"
 msgstr "✅ ファイルのアップロードが正常に完了しました！"
 
-#: cogs/config_commands.py:450
+#: cogs/config_commands.py:464
 msgid "Sendezeit der Geburtstagsnachricht setzen"
 msgstr "誕生日メッセージの送信時間を設定"
 
-#: cogs/config_commands.py:452
+#: cogs/config_commands.py:466
 msgid "Neue Zeit (Format: HH:MM)"
 msgstr "新しい時刻 (形式: HH:MM)"
 
-#: cogs/config_commands.py:470
+#: cogs/config_commands.py:484
 #, python-brace-format
 msgid "❌ Die Eingabe {input} ist keine gültige Zeit."
 msgstr "❌ 入力された {input} は有効な時刻ではありません。"
 
-#: cogs/config_commands.py:492
+#: cogs/config_commands.py:506
 msgid "Nachricht ohne Altersangabe anpassen"
 msgstr "年齢なしメッセージをカスタマイズ"
 
-#: cogs/config_commands.py:500
+#: cogs/config_commands.py:515
 #, python-format
 msgid "Titel des Embeds (%username)"
 msgstr "埋め込みのタイトル (%username)"
 
-#: cogs/config_commands.py:509
+#: cogs/config_commands.py:524
 #, python-format
 msgid "Nachricht im Embed (%mention, %username)"
 msgstr "埋め込みのメッセージ (%mention, %username)"
 
-#: cogs/config_commands.py:519
+#: cogs/config_commands.py:534
 #, python-format
 msgid "Footer im Embed (optional, %username)"
 msgstr "埋め込みのフッター (オプション, %username)"
 
-#: cogs/config_commands.py:520
+#: cogs/config_commands.py:535
 msgid "Kein Footer"
 msgstr "フッターなし"
 
-#: cogs/config_commands.py:528 cogs/config_commands.py:610
+#: cogs/config_commands.py:543 cogs/config_commands.py:639
 msgid "Anzeigen"
 msgstr "表示"
 
-#: cogs/config_commands.py:532 cogs/config_commands.py:614
+#: cogs/config_commands.py:547 cogs/config_commands.py:643
 msgid "Verstecken"
 msgstr "非表示"
 
-#: cogs/config_commands.py:537 cogs/config_commands.py:619
+#: cogs/config_commands.py:552 cogs/config_commands.py:648
 msgid "Profilbild im Embed anzeigen?"
 msgstr "埋め込みにプロフィール画像を表示しますか？"
 
-#: cogs/config_commands.py:562
+#: cogs/config_commands.py:556 cogs/config_commands.py:652
+#: cogs/config_commands.py:1602 cogs/config_commands.py:1617
+msgid "Aktiviert"
+msgstr "有効"
+
+#: cogs/config_commands.py:565 cogs/config_commands.py:661
+msgid "Benutzer erwähnen?"
+msgstr "ユーザーをメンションしますか？"
+
+#: cogs/config_commands.py:590
 msgid ""
 "Die Geburtstagsnachricht (ohne Alter) wurde erfolgreich aktualisiert! ✅"
 msgstr "生年月日メッセージ（年齢なし）が正常に更新されました！ ✅"
 
-#: cogs/config_commands.py:574
+#: cogs/config_commands.py:602
 msgid "Nachricht mit Altersangabe anpassen"
 msgstr "年齢付きメッセージをカスタマイズ"
 
-#: cogs/config_commands.py:582
+#: cogs/config_commands.py:611
 msgid "Titel (%age)"
 msgstr "タイトル (%age)"
 
-#: cogs/config_commands.py:591
+#: cogs/config_commands.py:620
 #, python-format
 msgid "Beschr. (%mention, %username, %age)"
 msgstr "説明 (%mention, %username, %age)"
 
-#: cogs/config_commands.py:601
+#: cogs/config_commands.py:630
 #, python-format
 msgid "Footer (optional, %username)"
 msgstr "フッター（オプション、%username）"
 
-#: cogs/config_commands.py:602
+#: cogs/config_commands.py:631
 msgid "Standard: Feiere schön!"
 msgstr "デフォルト: 素敵な一日を！"
 
-#: cogs/config_commands.py:643
+#: cogs/config_commands.py:686
 msgid "Die Geburtstagsnachricht (mit Alter) wurde erfolgreich aktualisiert! ✅"
 msgstr "生年月日メッセージ（年齢付き）が正常に更新されました！ ✅"
 
-#: cogs/config_commands.py:655
+#: cogs/config_commands.py:698
 msgid "Bild-Texte anpassen"
 msgstr "画像テキストをカスタマイズ"
 
-#: cogs/config_commands.py:663
+#: cogs/config_commands.py:706
 #, python-format
 msgid "Bild-Titel ohne Alter (%username)"
 msgstr "年齢なしの画像タイトル (%username)"
 
-#: cogs/config_commands.py:672
+#: cogs/config_commands.py:715
 #, python-format
 msgid "Bild-Titel mit Alter (%age, %username)"
 msgstr "年齢付きの画像タイトル (%age, %username)"
 
-#: cogs/config_commands.py:681
+#: cogs/config_commands.py:724
 #, python-format
 msgid "Bild-Text ohne Alter (%username)"
 msgstr "年齢なしの画像テキスト (%username)"
 
-#: cogs/config_commands.py:690
+#: cogs/config_commands.py:733
 #, python-format
 msgid "Bild-Text mit Alter (%username, %age)"
 msgstr "年齢付きの画像テキスト (%username, %age)"
 
-#: cogs/config_commands.py:715
+#: cogs/config_commands.py:758
 msgid ""
 "Die Bild-Texte wurden übernommen. Klicke auf 'Speichern' um sie dauerhaft zu"
 " speichern. ✅"
 msgstr "画像テキストが適用されました。永続的に保存するには「保存」をクリックしてください。 ✅"
 
-#: cogs/config_commands.py:727
+#: cogs/config_commands.py:770
 msgid "Embed-Farbe anpassen"
 msgstr "埋め込みの色をカスタマイズ"
 
-#: cogs/config_commands.py:733
+#: cogs/config_commands.py:776
 msgid "Farbe des Embeds (Hex-Code, z.B. FF00FF)"
 msgstr "埋め込みの色（HEXコード、例：FF00FF）"
 
-#: cogs/config_commands.py:734
+#: cogs/config_commands.py:777
 #, python-brace-format
 msgid "Aktuell: {color}"
 msgstr "現在: {color}"
 
-#: cogs/config_commands.py:749
+#: cogs/config_commands.py:792
 msgid "Ungültiger Hex-Code."
 msgstr "無効なHEXコードです。"
 
-#: cogs/config_commands.py:789 cogs/config_commands.py:1149
+#: cogs/config_commands.py:832 cogs/config_commands.py:1192
 msgid "Geburtstagskanal festlegen"
 msgstr "誕生日チャンネルを設定"
 
-#: cogs/config_commands.py:792
+#: cogs/config_commands.py:835
 msgid "Kanal auswählen..."
 msgstr "チャンネルを選択..."
 
-#: cogs/config_commands.py:799
+#: cogs/config_commands.py:842
 msgid "Ziel-Kanal für Geburtstage:"
 msgstr "誕生日の宛先チャンネル："
 
-#: cogs/config_commands.py:811 cogs/config_commands.py:864
-#: cogs/config_commands.py:1377
+#: cogs/config_commands.py:854 cogs/config_commands.py:907
+#: cogs/config_commands.py:1427
 msgid ""
 "❌ Ich habe keine Berechtigung, auf den konfigurierten Kanal zuzugreifen."
 msgstr "❌ 設定されたチャンネルにアクセスする権限がありません。"
 
-#: cogs/config_commands.py:816 cogs/config_commands.py:868
+#: cogs/config_commands.py:859 cogs/config_commands.py:911
 msgid "❌ Ich kann keine Nachrichten in dem ausgewählten Kanal schreiben."
 msgstr "❌ 選択されたチャンネルにメッセージを送信できません。"
 
-#: cogs/config_commands.py:839
+#: cogs/config_commands.py:882
 msgid "News-Kanal festlegen"
 msgstr "お知らせチャンネルを設定"
 
-#: cogs/config_commands.py:842
+#: cogs/config_commands.py:885
 msgid "Kanal auswählen, leer lassen zum Deaktivieren..."
 msgstr "チャンネルを選択するか、無効にするには空のままにしてください..."
 
-#: cogs/config_commands.py:848
+#: cogs/config_commands.py:891
 msgid "Ziel-Kanal für News:"
 msgstr "お知らせの宛先チャンネル："
 
-#: cogs/config_commands.py:882
+#: cogs/config_commands.py:925
 msgid "Geburtstagsrolle festlegen"
 msgstr "誕生日ロールを設定"
 
-#: cogs/config_commands.py:885
+#: cogs/config_commands.py:928
 msgid "Rolle auswählen, leer lassen zum Deaktivieren..."
 msgstr "ロールを選択してください。無効にするには空のままにします..."
 
-#: cogs/config_commands.py:892
+#: cogs/config_commands.py:935
 msgid "Geburtstagsrolle wählen"
 msgstr "誕生日ロールを選択"
 
-#: cogs/config_commands.py:923
+#: cogs/config_commands.py:966
 #, python-brace-format
 msgid ""
 "⚠️ Ich kann die Rolle {role} nicht vergeben, da sie höher oder gleichrangig "
 "mit meiner eigenen Rolle ist."
 msgstr "⚠️ 私のロールと同等かそれよりも高いため、ロール {role} を付与できません。"
 
-#: cogs/config_commands.py:929
+#: cogs/config_commands.py:972
 msgid "❌ Du kannst nicht die @everyone Rolle als Geburtstagsrolle setzen."
 msgstr "❌ @everyone ロールを誕生日ロールとして設定することはできません。"
 
-#: cogs/config_commands.py:978
+#: cogs/config_commands.py:1021
 msgid "❌ Diese Sprache ist bereits eingestellt."
 msgstr "❌ この言語はすでに設定されています。"
 
-#: cogs/config_commands.py:1016 cogs/config_commands.py:1124
-#: cogs/config_commands.py:1472
+#: cogs/config_commands.py:1059 cogs/config_commands.py:1167
+#: cogs/config_commands.py:1523
 #, python-brace-format
 msgid "Bild {count}"
 msgstr "画像 {count}"
 
-#: cogs/config_commands.py:1024
+#: cogs/config_commands.py:1067
 msgid "Wähle ein Bild zum Löschen..."
 msgstr "削除する画像を選択してください..."
 
-#: cogs/config_commands.py:1042
+#: cogs/config_commands.py:1085
 #, python-brace-format
 msgid "✅ Bild `{file}` wurde erfolgreich gelöscht!"
 msgstr "✅ 画像 `{file}` が正常に削除されました！"
 
-#: cogs/config_commands.py:1047
+#: cogs/config_commands.py:1090
 msgid "❌ Fehler beim Löschen der Datei."
 msgstr "❌ ファイルの削除中にエラーが発生しました。"
 
-#: cogs/config_commands.py:1053
+#: cogs/config_commands.py:1096
 msgid "❌ Das Bild existiert nicht mehr."
 msgstr "❌ その画像はもう存在しません。"
 
-#: cogs/config_commands.py:1064
+#: cogs/config_commands.py:1107
 msgid "➕ Bild hinzufügen"
 msgstr "➕ 画像を追加"
 
-#: cogs/config_commands.py:1084
+#: cogs/config_commands.py:1127
 msgid "❌ Das Bildlimit von 10 Bildern wurde erreicht."
 msgstr "❌ 画像の制限である10枚に達しました。"
 
-#: cogs/config_commands.py:1100
+#: cogs/config_commands.py:1143
 msgid "## Hintergrundbilder verwalten"
 msgstr "## 背景画像の管理"
 
-#: cogs/config_commands.py:1104
+#: cogs/config_commands.py:1147
 msgid ""
 "Du findest hier eine Liste aller Bilder, die du hinzugefügt hast. Solltest "
 "du derzeit keine Bilder hinzugefügt haben, wird das Standardbild genutzt."
 msgstr "追加した画像の一覧がここに表示されます。現在画像を追加していない場合は、デフォルトの画像が使用されます。"
 
-#: cogs/config_commands.py:1149
+#: cogs/config_commands.py:1192
 msgid "Kanal"
 msgstr "チャンネル"
 
-#: cogs/config_commands.py:1150
+#: cogs/config_commands.py:1193
 msgid "Rolle"
 msgstr "ロール"
 
-#: cogs/config_commands.py:1150
+#: cogs/config_commands.py:1193
 msgid "Geburtstagsrolle zuweisen"
 msgstr "誕生日の役割を割り当てる"
 
-#: cogs/config_commands.py:1151
+#: cogs/config_commands.py:1194
 msgid "Bilder An/Aus"
 msgstr "画像のオン/オフ"
 
-#: cogs/config_commands.py:1151
+#: cogs/config_commands.py:1194
 msgid "Geburtstagskarten aktivieren/deaktivieren"
 msgstr "誕生日カードの有効化/無効化"
 
-#: cogs/config_commands.py:1152
+#: cogs/config_commands.py:1195
 msgid "Farbe"
 msgstr "色"
 
-#: cogs/config_commands.py:1152
+#: cogs/config_commands.py:1195
 msgid "Farbe der Embeds ändern"
 msgstr "埋め込みの色を変更する"
 
-#: cogs/config_commands.py:1153
+#: cogs/config_commands.py:1196
 msgid "Ankündigungen"
 msgstr "お知らせ"
 
-#: cogs/config_commands.py:1153
+#: cogs/config_commands.py:1196
 msgid "News-Kanal verwalten"
 msgstr "ニュースチャンネルを管理する"
 
-#: cogs/config_commands.py:1154
+#: cogs/config_commands.py:1197
 msgid "Sprache"
 msgstr "言語"
 
-#: cogs/config_commands.py:1154
+#: cogs/config_commands.py:1197
 msgid "Sprache des Bots ändern"
 msgstr "ボットの言語を変更する"
 
-#: cogs/config_commands.py:1155
+#: cogs/config_commands.py:1198
 msgid "Nachricht (ohne Alter)"
 msgstr "メッセージ（年齢なし）"
 
-#: cogs/config_commands.py:1155
+#: cogs/config_commands.py:1198
 msgid "Embed-Text für Modus ohne Alter"
 msgstr "年齢非表示モードの埋め込みテキスト"
 
-#: cogs/config_commands.py:1156
+#: cogs/config_commands.py:1199
 msgid "Nachricht (mit Alter)"
 msgstr "メッセージ（年齢あり）"
 
-#: cogs/config_commands.py:1156
+#: cogs/config_commands.py:1199
 msgid "Embed-Text für Modus mit Alter"
 msgstr "年齢表示モードの埋め込みテキスト"
 
-#: cogs/config_commands.py:1157
+#: cogs/config_commands.py:1200
 msgid "Uhrzeit"
 msgstr "時刻"
 
-#: cogs/config_commands.py:1157
+#: cogs/config_commands.py:1200
 msgid "Sendezeit der Nachrichten anpassen"
 msgstr "メッセージの送信時間を調整する"
 
-#: cogs/config_commands.py:1158
+#: cogs/config_commands.py:1201
 msgid "Banner-Design"
 msgstr "バナーデザイン"
 
-#: cogs/config_commands.py:1158
+#: cogs/config_commands.py:1201
 msgid "Aussehen der Geburtstagsbanner anpassen"
 msgstr "誕生日バナーの外観を調整する"
 
-#: cogs/config_commands.py:1159
+#: cogs/config_commands.py:1202
 msgid "Bilder-Verwaltung"
 msgstr "画像管理"
 
-#: cogs/config_commands.py:1159
+#: cogs/config_commands.py:1202
 msgid "Öffne das Verwaltungsfenster für Hintergrundbilder"
 msgstr "背景画像管理ウィンドウを開く"
 
-#: cogs/config_commands.py:1163
+#: cogs/config_commands.py:1206
 msgid "Wähle eine Einstellung zum Bearbeiten..."
 msgstr "編集する設定を選択してください..."
 
-#: cogs/config_commands.py:1254
+#: cogs/config_commands.py:1297
 msgid "🌍 Sprache"
 msgstr "🌍 言語"
 
-#: cogs/config_commands.py:1255
+#: cogs/config_commands.py:1298
 msgid ""
 "Hier kannst du die Sprache der Antworten des Bots anpassen.\n"
 "**HINWEIS:** Übersetzungen können fehlerhaft sein."
@@ -797,291 +816,287 @@ msgstr ""
 "ここでボットの返答案の言語を調整できます。\n"
 "**注意:** 翻訳が不正確な場合があります。"
 
-#: cogs/config_commands.py:1322
+#: cogs/config_commands.py:1365
 msgid "❌ Nur in Servern möglich."
 msgstr "❌ サーバー内でしか実行できません。"
 
-#: cogs/config_commands.py:1354
+#: cogs/config_commands.py:1397
 msgid "❌ Nur auf einem Server möglich."
 msgstr "❌ サーバーでのみ使用可能です。"
 
-#: cogs/config_commands.py:1366
+#: cogs/config_commands.py:1416
 msgid "❌ Es wurde kein Geburtstagskanal gesetzt."
 msgstr "❌ 誕生日チャンネルが設定されていません。"
 
-#: cogs/config_commands.py:1374
+#: cogs/config_commands.py:1424
 msgid ""
 "❌ Der konfigurierte Kanal wurde nicht gefunden (gelöscht?). Bitte setze ihn "
 "in der Config neu."
 msgstr "❌ 設定されたチャンネルが見つかりませんでした（削除されましたか？）。設定で再度指定してください。"
 
-#: cogs/config_commands.py:1445
+#: cogs/config_commands.py:1496
 msgid ""
 "❌ Ich habe keine Berechtigung, in den konfigurierten Kanal zu schreiben."
 msgstr "❌ 設定されたチャンネルにメッセージを送信する権限がありません。"
 
-#: cogs/config_commands.py:1447
+#: cogs/config_commands.py:1498
 msgid "Test gesendet! ✅"
 msgstr "テスト送信しました！ ✅"
 
-#: cogs/config_commands.py:1475
+#: cogs/config_commands.py:1526
 msgid "Hintergrund für Vorschau auswählen"
 msgstr "プレビュー用の背景を選択"
 
-#: cogs/config_commands.py:1529
+#: cogs/config_commands.py:1580
 msgid "## 🎨 Banner-Design anpassen (1/2)"
 msgstr "## 🎨 バナーデザインのカスタマイズ (1/2)"
 
-#: cogs/config_commands.py:1533
+#: cogs/config_commands.py:1584
 msgid "Avatar/Text-Aktivierung und Avatar-Positionen"
 msgstr "アバター/テキストの有効化とアバターの位置"
 
-#: cogs/config_commands.py:1539
+#: cogs/config_commands.py:1590
 msgid "## 🎨 Banner-Design anpassen (2/2)"
 msgstr "## 🎨 バナーデザインのカスタマイズ (2/2)"
 
-#: cogs/config_commands.py:1543
+#: cogs/config_commands.py:1594
 msgid "Text-Positionen, Farben und Größen"
 msgstr "テキストの位置、色、サイズ"
 
-#: cogs/config_commands.py:1548
+#: cogs/config_commands.py:1599
 msgid "👤 Avatar"
 msgstr "👤 アバター"
 
-#: cogs/config_commands.py:1551 cogs/config_commands.py:1566
-msgid "Aktiviert"
-msgstr "有効"
-
-#: cogs/config_commands.py:1555
+#: cogs/config_commands.py:1606
 msgid "Avatar aktiviert/deaktiviert"
 msgstr "アバターの有効/無効"
 
-#: cogs/config_commands.py:1563
+#: cogs/config_commands.py:1614
 msgid "📝 Text"
 msgstr "📝 テキスト"
 
-#: cogs/config_commands.py:1570
+#: cogs/config_commands.py:1621
 msgid "Text aktiviert/deaktiviert"
 msgstr "テキストの有効/無効"
 
-#: cogs/config_commands.py:1580
+#: cogs/config_commands.py:1631
 msgid "✏️ Bild-Texte anpassen"
 msgstr "✏️ 画像テキストのカスタマイズ"
 
-#: cogs/config_commands.py:1587
+#: cogs/config_commands.py:1638
 msgid "📍 Text-Position (Vertikal)"
 msgstr "📍 テキスト位置（垂直）"
 
-#: cogs/config_commands.py:1590 cogs/config_commands.py:1639
+#: cogs/config_commands.py:1641 cogs/config_commands.py:1690
 msgid "Oben"
 msgstr "上"
 
-#: cogs/config_commands.py:1591 cogs/config_commands.py:1607
-#: cogs/config_commands.py:1640 cogs/config_commands.py:1656
+#: cogs/config_commands.py:1642 cogs/config_commands.py:1658
+#: cogs/config_commands.py:1691 cogs/config_commands.py:1707
 msgid "Mitte"
 msgstr "中央"
 
-#: cogs/config_commands.py:1592 cogs/config_commands.py:1641
+#: cogs/config_commands.py:1643 cogs/config_commands.py:1692
 msgid "Unten"
 msgstr "下"
 
-#: cogs/config_commands.py:1595
+#: cogs/config_commands.py:1646
 msgid "Text-Position (Vertikal)"
 msgstr "テキスト位置（垂直）"
 
-#: cogs/config_commands.py:1603
+#: cogs/config_commands.py:1654
 msgid "📍 Text-Position (Horizontal)"
 msgstr "📍 テキスト位置（水平）"
 
-#: cogs/config_commands.py:1606 cogs/config_commands.py:1655
+#: cogs/config_commands.py:1657 cogs/config_commands.py:1706
 msgid "Links"
 msgstr "左"
 
-#: cogs/config_commands.py:1608 cogs/config_commands.py:1657
+#: cogs/config_commands.py:1659 cogs/config_commands.py:1708
 msgid "Rechts"
 msgstr "右"
 
-#: cogs/config_commands.py:1611
+#: cogs/config_commands.py:1662
 msgid "Text-Position (Horizontal)"
 msgstr "テキスト位置（水平）"
 
-#: cogs/config_commands.py:1620
+#: cogs/config_commands.py:1671
 msgid "📷 Bild-Position"
 msgstr "📷 画像の位置"
 
-#: cogs/config_commands.py:1623
+#: cogs/config_commands.py:1674
 msgid "Über dem Embed"
 msgstr "埋め込みの上"
 
-#: cogs/config_commands.py:1624
+#: cogs/config_commands.py:1675
 msgid "Unter dem Embed"
 msgstr "埋め込みの下"
 
-#: cogs/config_commands.py:1627
+#: cogs/config_commands.py:1678
 msgid "Bild-Position relativ zum Embed"
 msgstr "埋め込みに対する画像の位置"
 
-#: cogs/config_commands.py:1636
+#: cogs/config_commands.py:1687
 msgid "👤 Avatar-Position (Vertikal)"
 msgstr "👤 アバター位置（垂直）"
 
-#: cogs/config_commands.py:1644
+#: cogs/config_commands.py:1695
 msgid "Avatar-Position (Vertikal)"
 msgstr "アバター位置（垂直）"
 
-#: cogs/config_commands.py:1652
+#: cogs/config_commands.py:1703
 msgid "👤 Avatar-Position (Horizontal)"
 msgstr "👤 アバター位置（水平）"
 
-#: cogs/config_commands.py:1660
+#: cogs/config_commands.py:1711
 msgid "Avatar-Position (Horizontal)"
 msgstr "アバターの位置 (水平)"
 
-#: cogs/config_commands.py:1668
+#: cogs/config_commands.py:1719
 msgid "🎨 Text-Farbe"
 msgstr "🎨 テキストの色"
 
-#: cogs/config_commands.py:1671
+#: cogs/config_commands.py:1722
 msgid "Schwarz"
 msgstr "黒"
 
-#: cogs/config_commands.py:1672
+#: cogs/config_commands.py:1723
 msgid "Weiß"
 msgstr "白"
 
-#: cogs/config_commands.py:1673
+#: cogs/config_commands.py:1724
 msgid "Rot"
 msgstr "赤"
 
-#: cogs/config_commands.py:1674
+#: cogs/config_commands.py:1725
 msgid "Blau"
 msgstr "青"
 
-#: cogs/config_commands.py:1675
+#: cogs/config_commands.py:1726
 msgid "Grün"
 msgstr "緑"
 
-#: cogs/config_commands.py:1676
+#: cogs/config_commands.py:1727
 msgid "Gelb"
 msgstr "黄"
 
-#: cogs/config_commands.py:1677
+#: cogs/config_commands.py:1728
 msgid "Lila"
 msgstr "紫"
 
-#: cogs/config_commands.py:1678
+#: cogs/config_commands.py:1729
 msgid "Orange"
 msgstr "オレンジ"
 
-#: cogs/config_commands.py:1681
+#: cogs/config_commands.py:1732
 msgid "Text-Farbe"
 msgstr "テキストの色"
 
-#: cogs/config_commands.py:1689
+#: cogs/config_commands.py:1740
 msgid "📏 Titel-Größe"
 msgstr "📏 タイトルのサイズ"
 
-#: cogs/config_commands.py:1692
+#: cogs/config_commands.py:1743
 msgid "Klein (50px)"
 msgstr "小 (50px)"
 
-#: cogs/config_commands.py:1693
+#: cogs/config_commands.py:1744
 msgid "Normal (75px)"
 msgstr "標準 (75px)"
 
-#: cogs/config_commands.py:1694
+#: cogs/config_commands.py:1745
 msgid "Groß (100px)"
 msgstr "大 (100px)"
 
-#: cogs/config_commands.py:1695
+#: cogs/config_commands.py:1746
 msgid "Sehr Groß (125px)"
 msgstr "特大 (125px)"
 
-#: cogs/config_commands.py:1696
+#: cogs/config_commands.py:1747
 msgid "Riesig (150px)"
 msgstr "極大 (150px)"
 
-#: cogs/config_commands.py:1699
+#: cogs/config_commands.py:1750
 msgid "Titel-Größe"
 msgstr "タイトルのサイズ"
 
-#: cogs/config_commands.py:1707
+#: cogs/config_commands.py:1758
 msgid "📏 Name-Größe"
 msgstr "📏 名前のサイズ"
 
-#: cogs/config_commands.py:1710
+#: cogs/config_commands.py:1761
 msgid "Klein (60px)"
 msgstr "小 (60px)"
 
-#: cogs/config_commands.py:1711
+#: cogs/config_commands.py:1762
 msgid "Normal (105px)"
 msgstr "標準 (105px)"
 
-#: cogs/config_commands.py:1712
+#: cogs/config_commands.py:1763
 msgid "Groß (140px)"
 msgstr "大 (140px)"
 
-#: cogs/config_commands.py:1713
+#: cogs/config_commands.py:1764
 msgid "Sehr Groß (170px)"
 msgstr "特大 (170px)"
 
-#: cogs/config_commands.py:1714
+#: cogs/config_commands.py:1765
 msgid "Riesig (200px)"
 msgstr "極大 (200px)"
 
-#: cogs/config_commands.py:1717
+#: cogs/config_commands.py:1768
 msgid "Name-Größe"
 msgstr "名前のサイズ"
 
-#: cogs/config_commands.py:1725
+#: cogs/config_commands.py:1776
 msgid "📐 Avatar-Größe"
 msgstr "📐 アバターサイズ"
 
-#: cogs/config_commands.py:1728
+#: cogs/config_commands.py:1779
 msgid "Klein (25%)"
 msgstr "小 (25%)"
 
-#: cogs/config_commands.py:1729
+#: cogs/config_commands.py:1780
 msgid "Normal (45%)"
 msgstr "通常 (45%)"
 
-#: cogs/config_commands.py:1730
+#: cogs/config_commands.py:1781
 msgid "Groß (60%)"
 msgstr "大 (60%)"
 
-#: cogs/config_commands.py:1731
+#: cogs/config_commands.py:1782
 msgid "Sehr Groß (75%)"
 msgstr "特大 (75%)"
 
-#: cogs/config_commands.py:1734
+#: cogs/config_commands.py:1785
 msgid "Avatar-Größe"
 msgstr "アバターサイズ"
 
-#: cogs/config_commands.py:1744
+#: cogs/config_commands.py:1795
 msgid "⬅️ Zurück"
 msgstr "⬅️ 戻る"
 
-#: cogs/config_commands.py:1750
+#: cogs/config_commands.py:1801
 msgid "Weiter ➡️"
 msgstr "次へ ➡️"
 
-#: cogs/config_commands.py:1759
+#: cogs/config_commands.py:1810
 msgid "💾 Speichern"
 msgstr "💾 保存"
 
-#: cogs/config_commands.py:1764
+#: cogs/config_commands.py:1815
 msgid "👀 Vorschau"
 msgstr "👀 プレビュー"
 
-#: cogs/config_commands.py:1867
+#: cogs/config_commands.py:1918
 msgid "👀 So wird das Embed aussehen:"
 msgstr "👀 埋め込みは次のように表示されます:"
 
-#: cogs/config_commands.py:1940
+#: cogs/config_commands.py:1991
 msgid "✅ Banner-Einstellungen gespeichert!"
 msgstr "✅ バナーの設定が保存されました！"
 
-#: cogs/info_commands.py:31
+#: cogs/info_commands.py:30
 #, python-brace-format
 msgid ""
 "Hey! Ich bin **Birthdayyyyys**, ein Bot, um Leuten zu ihrem **Geburtstag** zu **gratulieren**! :)\n"
@@ -1102,132 +1117,132 @@ msgstr ""
 "ℹ️ バージョン: v{bot_version}\n"
 "🌐 ウェブサイト: https://birthdayyyyys.christianst.xyz"
 
-#: cogs/info_commands.py:69
+#: cogs/info_commands.py:68
 msgid "🎉 Birthdayyyyys - Hilfe"
 msgstr "🎉 Birthdayyyyys - ヘルプ"
 
-#: cogs/info_commands.py:70
+#: cogs/info_commands.py:69
 msgid "Willkommen! Hier findest du alle verfügbaren Befehle."
 msgstr "ようこそ！ここでは利用可能なすべてのコマンドを確認できます。"
 
-#: cogs/info_commands.py:75
+#: cogs/info_commands.py:74
 msgid "📅 Geburtstagsbefehle"
 msgstr "📅 誕生日コマンド"
 
-#: cogs/info_commands.py:77
+#: cogs/info_commands.py:76
 msgid "Deinen Geburtstag festlegen"
 msgstr "自分の誕生日を設定する"
 
-#: cogs/info_commands.py:78
+#: cogs/info_commands.py:77
 msgid "Deinen Geburtstag entfernen"
 msgstr "自分の誕生日を削除する"
 
-#: cogs/info_commands.py:79
+#: cogs/info_commands.py:78
 msgid "Geburtstag anzeigen"
 msgstr "誕生日を表示する"
 
-#: cogs/info_commands.py:80
+#: cogs/info_commands.py:79
 msgid "Geburtstagskalender anzeigen"
 msgstr "誕生日カレンダーを表示する"
 
-#: cogs/info_commands.py:86
+#: cogs/info_commands.py:85
 msgid "⚙️ Konfiguration"
 msgstr "⚙️ 設定"
 
-#: cogs/info_commands.py:88
+#: cogs/info_commands.py:87
 msgid "Bot-Einstellungen öffnen"
 msgstr "Botの設定を開く"
 
-#: cogs/info_commands.py:89
+#: cogs/info_commands.py:88
 msgid "Geburtstagsnachricht testen"
 msgstr "誕生日メッセージをテストする"
 
-#: cogs/info_commands.py:95
+#: cogs/info_commands.py:94
 msgid "ℹ️ Information"
 msgstr "ℹ️ 情報"
 
-#: cogs/info_commands.py:97
+#: cogs/info_commands.py:96
 msgid "Bot-Informationen anzeigen"
 msgstr "Bot情報を表示する"
 
-#: cogs/info_commands.py:98
+#: cogs/info_commands.py:97
 msgid "Bot-Latenz prüfen"
 msgstr "Botの遅延を確認する"
 
-#: cogs/info_commands.py:99
+#: cogs/info_commands.py:98
 msgid "Diese Hilfe anzeigen"
 msgstr "このヘルプを表示する"
 
-#: cogs/info_commands.py:105
+#: cogs/info_commands.py:104
 msgid "📚 Dokumentation"
 msgstr "📚 ドキュメント"
 
-#: cogs/info_commands.py:106
+#: cogs/info_commands.py:105
 msgid ""
 "Für ausführliche Anleitungen und weitere Informationen besuche unsere "
 "[Dokumentation](https://birthdayyyyys.christianst.xyz/docs)."
 msgstr ""
 "詳細なガイドや追加情報については、[ドキュメント](https://birthdayyyyys.christianst.xyz/docs)をご覧ください。"
 
-#: cogs/info_commands.py:112
+#: cogs/info_commands.py:111
 msgid "🔧 Admin-Hinweis"
 msgstr "🔧 管理者向けヒント"
 
-#: cogs/info_commands.py:113
+#: cogs/info_commands.py:112
 msgid ""
 "Als Server-Administrator kannst du `/config` nutzen, um alle Bot-"
 "Einstellungen anzupassen."
 msgstr "サーバー管理者として、`/config` を使用してすべてのBot設定を調整できます。"
 
-#: cogs/info_commands.py:118
+#: cogs/info_commands.py:117
 msgid "Bei Fragen oder Problemen: https://birthdayyyyys.christianst.xyz/docs"
 msgstr "質問や問題がある場合: https://birthdayyyyys.christianst.xyz/docs"
 
-#: cogs/info_commands.py:151
+#: cogs/info_commands.py:155
 msgid "❌ Datenbankfehler"
 msgstr "❌ データベースエラー"
 
-#: cogs/info_commands.py:157
+#: cogs/info_commands.py:161
 msgid "⏱️ Ping-Ergebnisse"
 msgstr "⏱️ Ping結果"
 
-#: cogs/info_commands.py:158
+#: cogs/info_commands.py:162
 msgid "Latenzzeiten des Bots zu verschiedenen Komponenten:"
 msgstr "さまざまなコンポーネントに対するボットのレイテンシ:"
 
-#: cogs/info_commands.py:163
+#: cogs/info_commands.py:167
 msgid "🤖 Interne Verarbeitung"
 msgstr "🤖 内部処理"
 
-#: cogs/info_commands.py:168
+#: cogs/info_commands.py:172
 msgid "🌐 Discord API (Heartbeat)"
 msgstr "🌐 Discord API (ハートビート)"
 
-#: cogs/info_commands.py:173
+#: cogs/info_commands.py:177
 msgid "💾 Datenbank"
 msgstr "💾 データベース"
 
-#: cogs/setup-help.py:15
+#: cogs/setup-help.py:16
 msgid "Zurück"
 msgstr "戻る"
 
-#: cogs/setup-help.py:16 cogs/setup-help.py:22
+#: cogs/setup-help.py:17 cogs/setup-help.py:26
 msgid "Weiter"
 msgstr "次へ"
 
-#: cogs/setup-help.py:17
+#: cogs/setup-help.py:19
 msgid "Konfiguration öffnen"
 msgstr "設定を開く"
 
-#: cogs/setup-help.py:22
+#: cogs/setup-help.py:26
 msgid "Abschließen"
 msgstr "完了"
 
-#: cogs/setup-help.py:29
+#: cogs/setup-help.py:33
 msgid "Schritt 1/4: Kanal einstellen"
 msgstr "ステップ 1/4: チャンネルの設定"
 
-#: cogs/setup-help.py:30
+#: cogs/setup-help.py:34
 msgid ""
 "**Wähle den Kanal, in dem Geburtstagsgrüße gesendet werden sollen.**\n"
 "\n"
@@ -1241,11 +1256,11 @@ msgstr ""
 "\n"
 "👉 `/config`を使用し、メニューから「チャンネル」を選択してください。"
 
-#: cogs/setup-help.py:38
+#: cogs/setup-help.py:42
 msgid "Schritt 2/4: Nachrichten anpassen"
 msgstr "ステップ 2/4: メッセージのカスタマイズ"
 
-#: cogs/setup-help.py:39
+#: cogs/setup-help.py:43
 #, python-format
 msgid ""
 "**Passe die Geburtstagsgrüße an deinen Server an.**\n"
@@ -1268,11 +1283,11 @@ msgstr ""
 "\n"
 "👉 `/config`を使用し、メニューから「メッセージ（年齢あり/なし）」を選択してください。"
 
-#: cogs/setup-help.py:49
+#: cogs/setup-help.py:53
 msgid "Schritt 3/4: Bilder aktivieren"
 msgstr "ステップ 3/4: 画像の有効化"
 
-#: cogs/setup-help.py:50
+#: cogs/setup-help.py:54
 msgid ""
 "**Aktiviere die automatische Bildgenerierung.**\n"
 "\n"
@@ -1286,11 +1301,11 @@ msgstr ""
 "\n"
 "👉 `/config`を使用し、メニューから「画像のオン/オフ」を選択してください。"
 
-#: cogs/setup-help.py:58
+#: cogs/setup-help.py:62
 msgid "Schritt 4/4: Testen & Mitglieder einladen"
 msgstr "ステップ 4/4: テストとメンバーの招待"
 
-#: cogs/setup-help.py:59
+#: cogs/setup-help.py:63
 msgid ""
 "**Teste deine Konfiguration und lade Mitglieder ein.**\n"
 "\n"
@@ -1308,11 +1323,11 @@ msgstr ""
 "\n"
 "🎉 サーバーの誕生日の準備ができました！"
 
-#: cogs/setup-help.py:83
+#: cogs/setup-help.py:87
 msgid "🎉 Setup abgeschlossen!"
 msgstr "🎉 セットアップ完了！"
 
-#: cogs/setup-help.py:84
+#: cogs/setup-help.py:88
 msgid ""
 "Vielen Dank für das Einrichten von Birthdayyyyys!\n"
 "\n"
@@ -1326,33 +1341,33 @@ msgstr ""
 "\n"
 "このボットが気に入っていただけましたら、ぜひ **__[TopGG](https://top.gg/bot/1389267222261792868)__** でレビューを残してください！"
 
-#: cogs/setup-help.py:129
+#: cogs/setup-help.py:138
 msgid "👋 Willkommen bei Birthdayyyyys!"
 msgstr "👋 Birthdayyyyysへようこそ！"
 
-#: cogs/setup-help.py:130
+#: cogs/setup-help.py:139
 msgid ""
 "Danke, dass du Birthdayyyyys zu deinem Server hinzugefügt hast! Folge dem "
 "interaktiven Guide unten, um den Bot in wenigen Minuten einzurichten."
 msgstr ""
 "Birthdayyyyysをサーバーに追加していただきありがとうございます！以下のインタラクティブガイドに従って、わずか数分でボットを設定してください。"
 
-#: cogs/setup-help.py:136
+#: cogs/setup-help.py:145
 msgid "⚡ Schnellstart"
 msgstr "⚡ クイックスタート"
 
-#: cogs/setup-help.py:137
+#: cogs/setup-help.py:146
 msgid ""
 "Klicke auf 'Guide starten' um durch die Einrichtung geführt zu werden. Oder "
 "nutze direkt `/config` für alle Einstellungen."
 msgstr ""
 "「ガイドを開始」をクリックして、セットアップを進めてください。または、すべての設定を行うために直接 `/config` を使用してください。"
 
-#: cogs/setup-help.py:143
+#: cogs/setup-help.py:152
 msgid "📋 Die wichtigsten Befehle"
 msgstr "📋 主なコマンド"
 
-#: cogs/setup-help.py:144
+#: cogs/setup-help.py:153
 msgid ""
 "• `/config` - Bot konfigurieren\n"
 "• `/birthday-set` - Geburtstag festlegen\n"
@@ -1364,15 +1379,15 @@ msgstr ""
 "• `/birthday-list` - 誕生日の一覧表示\n"
 "• `/help` - その他のヘルプ"
 
-#: cogs/setup-help.py:152
+#: cogs/setup-help.py:161
 msgid "💡 Brauchst du Hilfe?"
 msgstr "💡 ヘルプが必要ですか？"
 
-#: cogs/setup-help.py:153
+#: cogs/setup-help.py:162
 msgid "Support Server: https://discord.gg/utD4afUrgt"
 msgstr "サポートサーバー: https://discord.gg/utD4afUrgt"
 
-#: cogs/setup-help.py:158
+#: cogs/setup-help.py:167
 msgid "Danke für's Nutzen von Birthdayyyyys!"
 msgstr "Birthdayyyyysをご利用いただきありがとうございます！"
 

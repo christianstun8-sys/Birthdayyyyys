@@ -77,8 +77,8 @@ async def setup_database_record(bot, guild_id: int, language: str):
                         banner_avatar_enabled, banner_text_enabled, banner_avatar_position_v, banner_avatar_position_h,
                         banner_text_color, banner_title_size,
                         banner_name_size, banner_avatar_size_percent, show_avatar_no_age, show_avatar_with_age,
-                        image_position
-                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+                        image_position, mention_user_no_age, mention_user_with_age
+                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
                     (
                         guild_id,
                         0x45A6C9,
@@ -96,7 +96,9 @@ async def setup_database_record(bot, guild_id: int, language: str):
                         45,
                         True,
                         True,
-                        "below"
+                        "below",
+                        True,
+                        True
                     )
                 )
                 await db.commit()
@@ -152,7 +154,9 @@ async def load_bot_config(bot, guild_id: int):
                     "banner_name_text_with_age": None,
                     "show_avatar_no_age": True,
                     "show_avatar_with_age": True,
-                    "image_position": "below"
+                    "image_position": "below",
+                    "mention_user_no_age": True,
+                    "mention_user_with_age": True
                 }
                 try:
                     await cursor.execute(
@@ -165,8 +169,8 @@ async def load_bot_config(bot, guild_id: int):
                         banner_text_position_v, banner_text_position_h, banner_avatar_enabled, banner_text_enabled, banner_avatar_position_v, banner_avatar_position_h,
                         banner_text_color, banner_title_size, banner_name_size, banner_avatar_size_percent,
                         banner_name_text_no_age, banner_name_text_with_age, show_avatar_no_age, show_avatar_with_age,
-                        image_position
-                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        image_position, mention_user_no_age, mention_user_with_age
+                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                     """,
                     (
                         guild_id,
@@ -198,7 +202,9 @@ async def load_bot_config(bot, guild_id: int):
                         None,
                         True,
                         True,
-                        "below"
+                        "below",
+                        True,
+                        True
                     ),
                 )
                 except aiomysql.IntegrityError:
@@ -574,13 +580,25 @@ class BirthdayCheckTask(commands.Cog):
                     if target_channel:
                         try:
                             image_position = current_config.get("image_position", "below")
+                            mention_user = current_config.get(f"mention_user_{message_type}", True)
                             if image_position == "above" and generated_image_file:
-                                await target_channel.send(file=generated_image_file)
+                                await target_channel.send(file=generated_image_file, content=member.mention if mention_user else None)
                                 await target_channel.send(embed=embed)
                             else:
-                                await target_channel.send(embed=embed)
+                                await target_channel.send(embed=embed, content=member.mention if mention_user else None)
                                 if generated_image_file:
                                     await target_channel.send(file=generated_image_file)
+                        except discord.Forbidden as e:
+                            if "Missing Permissions" in str(e) or e.code == 50013:
+                                log(
+                                    f"Missing permissions to send birthday message in {guild.name} (ID: {guild.id}). Check bot permissions.",
+                                    'WARNING'
+                                )
+                            else:
+                                log(
+                                    f"Error sending birthday message in {guild.name}: {e}",
+                                    'ERROR'
+                                )
                         except Exception as e:
                             log(
                                 f"Error sending birthday message in {guild.name}: {e}",

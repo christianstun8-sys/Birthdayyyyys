@@ -277,10 +277,11 @@ async def get_embed_settings(bot, guild_id: int, message_type: str):
         config.get(f"footer_{message_type}"),
         config.get("config_embed_color"),
         config.get(f"image_title_{message_type}"),
-        config.get(f"show_avatar_{message_type}")
+        config.get(f"show_avatar_{message_type}"),
+        config.get(f"mention_user_{message_type}")
     )
 
-async def update_embed_settings(bot: commands.Bot, guild_id: int, title: str, message: str, footer: str, message_type: str, show_avatar: bool):
+async def update_embed_settings(bot: commands.Bot, guild_id: int, title: str, message: str, footer: str, message_type: str, show_avatar: bool, mention_user: bool):
     await bot.load_bot_config(bot, guild_id)
 
     if message_type == 'no_age':
@@ -288,11 +289,13 @@ async def update_embed_settings(bot: commands.Bot, guild_id: int, title: str, me
         bot.guild_configs[guild_id]["message_no_age"] = message
         bot.guild_configs[guild_id]["footer_no_age"] = footer
         bot.guild_configs[guild_id]["show_avatar_no_age"] = show_avatar
+        bot.guild_configs[guild_id]["mention_user_no_age"] = mention_user
     elif message_type == 'with_age':
         bot.guild_configs[guild_id]["title_with_age"] = title
         bot.guild_configs[guild_id]["message_with_age"] = message
         bot.guild_configs[guild_id]["footer_with_age"] = footer
         bot.guild_configs[guild_id]["show_avatar_with_age"] = show_avatar
+        bot.guild_configs[guild_id]["mention_user_with_age"] = mention_user
 
     config_to_save = bot.guild_configs[guild_id]
 
@@ -301,7 +304,7 @@ async def update_embed_settings(bot: commands.Bot, guild_id: int, title: str, me
             await cur.execute(
                 "UPDATE guild_settings SET guild_id = %s, birthday_channel_id = %s, birthday_image_enabled = %s,"
                 "message_no_age = %s, title_no_age = %s, footer_no_age = %s, message_with_age = %s, title_with_age = %s, footer_with_age = %s,"
-                "birthday_role_id = %s, show_avatar_no_age = %s, show_avatar_with_age = %s WHERE guild_id = %s",
+                "birthday_role_id = %s, show_avatar_no_age = %s, show_avatar_with_age = %s, mention_user_no_age = %s, mention_user_with_age = %s WHERE guild_id = %s",
                 (
                     guild_id,
                     config_to_save["birthday_channel_id"],
@@ -315,6 +318,8 @@ async def update_embed_settings(bot: commands.Bot, guild_id: int, title: str, me
                     config_to_save["birthday_role_id"],
                     config_to_save["show_avatar_no_age"],
                     config_to_save["show_avatar_with_age"],
+                    config_to_save["mention_user_no_age"],
+                    config_to_save["mention_user_with_age"],
                     guild_id
                 )
             )
@@ -504,6 +509,7 @@ class NoAgeMessageModal(discord.ui.Modal):
         message_default = current_settings[1] if current_settings and current_settings[1] else default_description(_, False)
         footer_default = current_settings[2] if current_settings and current_settings[2] else None
         show_profile_default = current_settings[5] if len(current_settings) > 5 else True
+        mention_user_default = current_settings[6] if len(current_settings) > 6 else True
 
         self.title_input = discord.ui.TextInput(
             label=_("Titel des Embeds (%username)"),
@@ -546,6 +552,19 @@ class NoAgeMessageModal(discord.ui.Modal):
         self.show_profile_label = discord.ui.Label(text=_("Profilbild im Embed anzeigen?"), component=self.show_profile_select)
         self.add_item(self.show_profile_label)
 
+        self.mention_user_select = discord.ui.Select(max_values=1,
+                                                     options=[discord.SelectOption(label=_("Aktiviert"),
+                                                                                   value="ping_member_true",
+                                                                                   emoji="✅",
+                                                                                   default=True if mention_user_default else False),
+                                                              discord.SelectOption(label=_("Deaktiviert"),
+                                                                                   value="ping_member_false",
+                                                                                   emoji="❌",
+                                                                                   default=True if not mention_user_default else False)
+                                                    ])
+        self.mention_user_label = discord.ui.Label(text=_("Benutzer erwähnen?"), component=self.mention_user_select)
+        self.add_item(self.mention_user_label)
+
     async def on_submit(self, interaction: discord.Interaction):
         lang = self.bot.guild_configs.get(self.guild_id, {}).get("lang", "en")
         _ = translator.get_translation(lang)
@@ -563,8 +582,8 @@ class NoAgeMessageModal(discord.ui.Modal):
             new_message,
             new_footer,
             'no_age',
-            (self.show_profile_select.values and self.show_profile_select.values[0] == "embed_avatar_true")
-
+            (self.show_profile_select.values and self.show_profile_select.values[0] == "embed_avatar_true"),
+            (self.mention_user_select.values and self.mention_user_select.values[0] == "ping_member_true")
         )
 
         await interaction.followup.send(
@@ -586,6 +605,7 @@ class WithAgeMessageModal(discord.ui.Modal):
         message_default = current_settings[1] if current_settings and current_settings[1] else default_description(_, True)
         footer_default = current_settings[2] if current_settings and current_settings[2] else with_age_footer(_)
         show_profile_default = current_settings[5] if len(current_settings) > 5 else True
+        mention_user_default = current_settings[6] if len(current_settings) > 6 else True
 
         self.title_input = discord.ui.TextInput(
             label=_("Titel (%age)"),
@@ -628,6 +648,19 @@ class WithAgeMessageModal(discord.ui.Modal):
         self.show_profile_label = discord.ui.Label(text=_("Profilbild im Embed anzeigen?"), component=self.show_profile_select)
         self.add_item(self.show_profile_label)
 
+        self.mention_user_select = discord.ui.Select(max_values=1,
+                                                     options=[discord.SelectOption(label=_("Aktiviert"),
+                                                                                   value="ping_member_true",
+                                                                                   emoji="✅",
+                                                                                   default=True if mention_user_default else False),
+                                                              discord.SelectOption(label=_("Deaktiviert"),
+                                                                                   value="ping_member_false",
+                                                                                   emoji="❌",
+                                                                                   default=True if not mention_user_default else False)
+                                                    ])
+        self.mention_user_label = discord.ui.Label(text=_("Benutzer erwähnen?"), component=self.mention_user_select)
+        self.add_item(self.mention_user_label)
+
     async def on_submit(self, interaction: discord.Interaction):
         lang = self.bot.guild_configs.get(self.guild_id, {}).get("lang", "en")
         _ = translator.get_translation(lang)
@@ -645,7 +678,8 @@ class WithAgeMessageModal(discord.ui.Modal):
             new_message,
             new_footer,
             'with_age',
-            self.show_profile_select.values[0] == "embed_avatar_true"
+            self.show_profile_select.values[0] == "embed_avatar_true",
+            self.mention_user_select.values[0] == "ping_member_true"
         )
 
         await interaction.followup.send(
@@ -1449,11 +1483,12 @@ class ConfigCommands(commands.Cog, name="ConfigCommands"):
 
         try:
             image_position = current_config.get("image_position", "below")
+            mention_member = current_config.get(f"mention_user_{message_type.value}", True)
             if image_position == "above" and generated_image_file:
-                await target_channel.send(file=generated_image_file)
+                await target_channel.send(file=generated_image_file, content=user.mention if mention_member else None)
                 await target_channel.send(embed=embed)
             else:
-                await target_channel.send(embed=embed)
+                await target_channel.send(embed=embed, content=user.mention if mention_member else None)
                 if generated_image_file:
                     await target_channel.send(file=generated_image_file)
 

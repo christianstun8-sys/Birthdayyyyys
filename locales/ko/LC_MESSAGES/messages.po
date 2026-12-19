@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-03 21:42+0100\n"
+"POT-Creation-Date: 2026-12-19 15:11+0100\n"
 "PO-Revision-Date: 2026-10-14 14:22+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: ko <LL@li.org>\n"
@@ -16,207 +16,206 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: eventmessages.py:25
+#: eventmessages.py:30
 msgid "⚠️ Unbekannter Fehler"
 msgstr "⚠️ 알 수 없는 오류"
 
-#: cogs/birthday_commands.py:442 cogs/config_commands.py:425
-#: eventmessages.py:26
+#: cogs/config_commands.py:430 eventmessages.py:31
 msgid ""
 "Ein unbekannter Fehler ist aufgetreten. Bitte melde dich beim Support-"
 "Server."
 msgstr "알 수 없는 오류가 발생했습니다. 지원 서버로 문의해 주세요."
 
-#: eventmessages.py:53
+#: eventmessages.py:58
 msgid "⚠️ Fehlende Berechtigung"
 msgstr "⚠️ 권한 부족"
 
-#: eventmessages.py:54
+#: eventmessages.py:59
 msgid "Du hast nicht die erforderliche Berechtigung für diese Aktion."
 msgstr "이 작업을 수행할 수 있는 권한이 없습니다."
 
-#: eventmessages.py:80
+#: eventmessages.py:85
 msgid "⚠️ Bot fehlt Berechtigung"
 msgstr "⚠️ 봇 권한 부족"
 
-#: eventmessages.py:81
+#: eventmessages.py:86
 msgid ""
 "Der Bot hat nicht die erforderliche Berechtigung für diese Aktion. Bitte "
 "überprüfe die Bot-Rolle."
 msgstr "봇에게 이 작업을 수행할 수 있는 권한이 없습니다. 봇의 역할을 확인해 주세요."
 
-#: eventmessages.py:109
+#: eventmessages.py:114
 msgid "⚠️ Nicht gefunden"
 msgstr "⚠️ 찾을 수 없음"
 
-#: cogs/birthday_check_task.py:492 cogs/config_commands.py:59
+#: cogs/birthday_check_task.py:509 cogs/config_commands.py:59
 #, python-format
 msgid "🎉 Herzlichen Glückwunsch zum Geburtstag, %username!"
 msgstr "🎉 생일을 진심으로 축하합니다, %username님!"
 
-#: cogs/birthday_check_task.py:494 cogs/config_commands.py:61
+#: cogs/birthday_check_task.py:511 cogs/config_commands.py:61
 #, python-format
 msgid "🎂 Alles Gute zum %age Geburtstag, %username!"
 msgstr "🎂 %username님의 %age번째 생일을 축하합니다!"
 
-#: cogs/birthday_check_task.py:497 cogs/config_commands.py:65
+#: cogs/birthday_check_task.py:514 cogs/config_commands.py:65
 msgid "Bitte sende deine besten Wünsche an %mention!"
 msgstr "%mention님에게 따뜻한 축하의 말씀을 전해주세요!"
 
-#: cogs/birthday_check_task.py:500 cogs/config_commands.py:67
+#: cogs/birthday_check_task.py:517 cogs/config_commands.py:67
 msgid "Lasst uns %mention zu seinem %age Geburtstag gratulieren!"
 msgstr "%mention님의 %age번째 생일을 함께 축하합시다!"
 
-#: cogs/birthday_check_task.py:504 cogs/config_commands.py:76
+#: cogs/birthday_check_task.py:521 cogs/config_commands.py:76
 msgid "Feiere schön!"
 msgstr "즐거운 하루 보내세요!"
 
-#: cogs/birthday_check_task.py:584
+#: cogs/birthday_check_task.py:613
 msgid "Geburtstagsrolle zugewiesen"
 msgstr "생일 역할이 부여되었습니다."
 
-#: cogs/birthday_check_task.py:597
+#: cogs/birthday_check_task.py:626
 msgid "Geburtstagsrolle entfernt (Geburtstag vorbei)"
 msgstr "생일 역할이 제거되었습니다 (생일 종료)"
 
-#: cogs/birthday_commands.py:97 cogs/birthday_commands.py:196
-#: cogs/config_commands.py:1304 cogs/config_commands.py:1306
+#: cogs/birthday_commands.py:98 cogs/birthday_commands.py:212
+#: cogs/config_commands.py:1347 cogs/config_commands.py:1349
 msgid "⚠️ Du hast keine Berechtigung dazu."
 msgstr "⚠️ 이 작업을 수행할 권한이 없습니다."
 
-#: cogs/birthday_commands.py:102
+#: cogs/birthday_commands.py:103
 msgid "Ungültige Zeitzone! Bitte wähle eine aus der Liste."
 msgstr "잘못된 시간대입니다! 목록에서 선택해 주세요."
 
-#: cogs/birthday_commands.py:110
+#: cogs/birthday_commands.py:111
 msgid "❌ Ungültiges Datum angegeben!"
 msgstr "❌ 잘못된 날짜가 지정되었습니다!"
 
-#: cogs/birthday_commands.py:135
+#: cogs/birthday_commands.py:150
 #, python-brace-format
 msgid ""
 "✅ Der Geburtstag von {mention} wurde auf den {day:02d}.{month:02d}.{year} "
 "({timezone}) gesetzt!"
 msgstr "✅ {mention}님의 생일이 {year}년 {month}월 {day}일 ({timezone})로 설정되었습니다!"
 
-#: cogs/birthday_commands.py:149
+#: cogs/birthday_commands.py:164
 #, python-brace-format
 msgid ""
 "✅ Der Geburtstag von {mention} wurde auf den {day:02d}.{month:02d} "
 "({timezone}) gesetzt!"
 msgstr "✅ {mention}님의 생일이 {month}월 {day}일 ({timezone})로 설정되었습니다!"
 
-#: cogs/birthday_commands.py:163
+#: cogs/birthday_commands.py:178
 #, python-brace-format
 msgid ""
 "✅ Dein Geburtstag wurde auf den {day:02d}.{month:02d}.{year} ({timezone}) "
 "gesetzt!"
 msgstr "✅ 회원님의 생일이 {year}년 {month}월 {day}일 ({timezone})로 설정되었습니다!"
 
-#: cogs/birthday_commands.py:171
+#: cogs/birthday_commands.py:186
 #, python-brace-format
 msgid ""
 "✅ Dein Geburtstag wurde auf den {day:02d}.{month:02d}. ({timezone}) gesetzt!"
 msgstr "✅ 회원님의 생일이 {month}월 {day}일 ({timezone})로 설정되었습니다!"
 
-#: cogs/birthday_commands.py:211
+#: cogs/birthday_commands.py:236
 #, python-brace-format
 msgid "✅ Der Geburtstag von {mention} wurde gelöscht."
 msgstr "✅ {mention}님의 생일이 삭제되었습니다."
 
-#: cogs/birthday_commands.py:217
+#: cogs/birthday_commands.py:242
 msgid "✅ Dein Geburtstag wurde gelöscht."
 msgstr "✅ 회원님의 생일이 삭제되었습니다."
 
-#: cogs/birthday_commands.py:255
+#: cogs/birthday_commands.py:300
 #, python-brace-format
 msgid ""
 "Der Geburtstag von {mention} ist am {day:02d}.{month:02d}.{year} ({tz})."
 msgstr "{mention}님의 생일은 {year}년 {month}월 {day}일 ({tz})입니다."
 
-#: cogs/birthday_commands.py:269
+#: cogs/birthday_commands.py:314
 #, python-brace-format
 msgid "Der Geburtstag von {mention} ist am {day:02d}.{month:02d} ({tz})."
 msgstr "{mention}님의 생일은 {month}월 {day}일 ({tz})입니다."
 
-#: cogs/birthday_commands.py:278
+#: cogs/birthday_commands.py:323
 #, python-brace-format
 msgid "Dein Geburtstag ist am {day:02d}.{month:02d}.{year} ({tz})."
 msgstr "생일은 {year}년 {month:02d}월 {day:02d}일 ({tz})입니다."
 
-#: cogs/birthday_commands.py:285
+#: cogs/birthday_commands.py:330
 #, python-brace-format
 msgid "Dein Geburtstag ist am {day:02d}.{month:02d}. ({tz})."
 msgstr "생일은 {month:02d}월 {day:02d}일 ({tz})입니다."
 
-#: cogs/birthday_commands.py:294
+#: cogs/birthday_commands.py:339
 #, python-brace-format
 msgid "❌ Der Benutzer {mention} hat noch keinen Geburtstag registriert."
 msgstr "❌ {mention} 님은 아직 등록된 생일이 없습니다."
 
-#: cogs/birthday_commands.py:301
+#: cogs/birthday_commands.py:346
 msgid "❌ Du hast noch keinen Geburtstag registriert."
 msgstr "❌ 아직 등록된 생일이 없습니다."
 
-#: cogs/birthday_commands.py:323
+#: cogs/birthday_commands.py:376
 msgid "Januar"
 msgstr "1월"
 
-#: cogs/birthday_commands.py:324
+#: cogs/birthday_commands.py:377
 msgid "Februar"
 msgstr "2월"
 
-#: cogs/birthday_commands.py:325
+#: cogs/birthday_commands.py:378
 msgid "März"
 msgstr "3월"
 
-#: cogs/birthday_commands.py:326
+#: cogs/birthday_commands.py:379
 msgid "April"
 msgstr "4월"
 
-#: cogs/birthday_commands.py:327
+#: cogs/birthday_commands.py:380
 msgid "Mai"
 msgstr "5월"
 
-#: cogs/birthday_commands.py:328
+#: cogs/birthday_commands.py:381
 msgid "Juni"
 msgstr "6월"
 
-#: cogs/birthday_commands.py:329
+#: cogs/birthday_commands.py:382
 msgid "Juli"
 msgstr "7월"
 
-#: cogs/birthday_commands.py:330
+#: cogs/birthday_commands.py:383
 msgid "August"
 msgstr "8월"
 
-#: cogs/birthday_commands.py:331
+#: cogs/birthday_commands.py:384
 msgid "September"
 msgstr "9월"
 
-#: cogs/birthday_commands.py:332
+#: cogs/birthday_commands.py:385
 msgid "Oktober"
 msgstr "10월"
 
-#: cogs/birthday_commands.py:333
+#: cogs/birthday_commands.py:386
 msgid "November"
 msgstr "11월"
 
-#: cogs/birthday_commands.py:334
+#: cogs/birthday_commands.py:387
 msgid "Dezember"
 msgstr "12월"
 
-#: cogs/birthday_commands.py:351 cogs/birthday_commands.py:428
+#: cogs/birthday_commands.py:403 cogs/birthday_commands.py:493
 msgid "⚠️ Es sind noch keine Geburtstage registriert."
 msgstr "⚠️ 아직 등록된 생일이 없습니다."
 
-#: cogs/birthday_commands.py:366
+#: cogs/birthday_commands.py:431
 msgid "Jahre"
 msgstr "세"
 
-#: cogs/birthday_commands.py:385
+#: cogs/birthday_commands.py:450
 msgid "Geburtstagskalender"
 msgstr "생일 캘린더"
 
@@ -356,8 +355,9 @@ msgstr "⚠️ Birthdayyyyys에 '링크 임베드(Embed Links)' 권한이 없습
 msgid "❌ Birthdayyyyys hat die 'Attach Files' Berechtigung nicht."
 msgstr "❌ Birthdayyyyys에 '파일 첨부(Attach Files)' 권한이 없습니다."
 
-#: cogs/config_commands.py:178 cogs/config_commands.py:1552
-#: cogs/config_commands.py:1567
+#: cogs/config_commands.py:178 cogs/config_commands.py:560
+#: cogs/config_commands.py:656 cogs/config_commands.py:1603
+#: cogs/config_commands.py:1618
 msgid "Deaktiviert"
 msgstr "비활성화됨"
 
@@ -427,35 +427,45 @@ msgstr "⏰ 시간"
 msgid "📣 Ankündigungen"
 msgstr "📣 공지"
 
-#: cogs/config_commands.py:383
+#: cogs/config_commands.py:388
 msgid "🔧 Größe anpassen"
 msgstr "🔧 크기 조절"
 
-#: cogs/config_commands.py:388
+#: cogs/config_commands.py:393
 msgid "👍 Überspringen"
 msgstr "👍 건너뛰기"
 
-#: cogs/config_commands.py:400
+#: cogs/config_commands.py:405
 msgid "✅ Bild wurde erfolgreich zugeschnitten und gespeichert!"
 msgstr "✅ 이미지가 성공적으로 잘려서 저장되었습니다!"
 
-#: cogs/config_commands.py:404
+#: cogs/config_commands.py:409
 msgid "✅ Bild wurde ohne Zuschneiden gespeichert!"
 msgstr "✅ 이미지를 자르지 않고 저장했습니다!"
 
-#: cogs/config_commands.py:411
+#: cogs/config_commands.py:416
 msgid "Bilddatei hochladen"
 msgstr "이미지 파일 업로드"
 
-#: cogs/config_commands.py:418
+#: cogs/config_commands.py:423
 msgid "Bilder hochladen:"
 msgstr "이미지 업로드:"
 
-#: cogs/config_commands.py:431
+#: cogs/config_commands.py:435
+msgid "Fehler beim Lesen des Bildes"
+msgstr "이미지를 읽는 중 오류가 발생했습니다."
+
+#: cogs/config_commands.py:436
+msgid ""
+"Konnte die Bildabmessungen nicht ermitteln. Bitte versuche es mit einem "
+"anderen Bild."
+msgstr "이미지 크기를 확인할 수 없습니다. 다른 이미지를 시도해 주세요."
+
+#: cogs/config_commands.py:445
 msgid "Falsches Bildformat!"
 msgstr "잘못된 이미지 형식입니다!"
 
-#: cogs/config_commands.py:432
+#: cogs/config_commands.py:446
 #, python-brace-format
 msgid ""
 "Das Standard-Bildformat lautet `32:9` (z.B. 1920x540). Das Format deines "
@@ -465,331 +475,340 @@ msgstr ""
 "기본 이미지 형식은 `32:9` (예: 1920x540)입니다. 현재 이미지의 형식은 `{width}x{height}`입니다. 이로 인해"
 " 텍스트나 이미지가 어긋날 수 있습니다. 이미지를 자동으로 자르시겠습니까, 아니면 이대로 계속 진행하시겠습니까?"
 
-#: cogs/config_commands.py:441
+#: cogs/config_commands.py:455
 msgid "✅ Datei wurde erfolgreich hochgeladen!"
 msgstr "✅ 파일이 성공적으로 업로드되었습니다!"
 
-#: cogs/config_commands.py:450
+#: cogs/config_commands.py:464
 msgid "Sendezeit der Geburtstagsnachricht setzen"
 msgstr "생일 메시지 전송 시간 설정"
 
-#: cogs/config_commands.py:452
+#: cogs/config_commands.py:466
 msgid "Neue Zeit (Format: HH:MM)"
 msgstr "새로운 시간 (형식: HH:MM)"
 
-#: cogs/config_commands.py:470
+#: cogs/config_commands.py:484
 #, python-brace-format
 msgid "❌ Die Eingabe {input} ist keine gültige Zeit."
 msgstr "❌ 입력한 {input}(은)는 올바른 시간이 아닙니다."
 
-#: cogs/config_commands.py:492
+#: cogs/config_commands.py:506
 msgid "Nachricht ohne Altersangabe anpassen"
 msgstr "나이가 표시되지 않는 메시지 사용자 지정"
 
-#: cogs/config_commands.py:500
+#: cogs/config_commands.py:515
 #, python-format
 msgid "Titel des Embeds (%username)"
 msgstr "임베드 제목 (%username)"
 
-#: cogs/config_commands.py:509
+#: cogs/config_commands.py:524
 #, python-format
 msgid "Nachricht im Embed (%mention, %username)"
 msgstr "임베드 메시지 (%mention, %username)"
 
-#: cogs/config_commands.py:519
+#: cogs/config_commands.py:534
 #, python-format
 msgid "Footer im Embed (optional, %username)"
 msgstr "임베드 바닥글 (선택 사항, %username)"
 
-#: cogs/config_commands.py:520
+#: cogs/config_commands.py:535
 msgid "Kein Footer"
 msgstr "바닥글 없음"
 
-#: cogs/config_commands.py:528 cogs/config_commands.py:610
+#: cogs/config_commands.py:543 cogs/config_commands.py:639
 msgid "Anzeigen"
 msgstr "표시"
 
-#: cogs/config_commands.py:532 cogs/config_commands.py:614
+#: cogs/config_commands.py:547 cogs/config_commands.py:643
 msgid "Verstecken"
 msgstr "숨기기"
 
-#: cogs/config_commands.py:537 cogs/config_commands.py:619
+#: cogs/config_commands.py:552 cogs/config_commands.py:648
 msgid "Profilbild im Embed anzeigen?"
 msgstr "임베드에 프로필 사진을 표시할까요?"
 
-#: cogs/config_commands.py:562
+#: cogs/config_commands.py:556 cogs/config_commands.py:652
+#: cogs/config_commands.py:1602 cogs/config_commands.py:1617
+msgid "Aktiviert"
+msgstr "활성화됨"
+
+#: cogs/config_commands.py:565 cogs/config_commands.py:661
+msgid "Benutzer erwähnen?"
+msgstr "사용자를 언급하시겠습니까?"
+
+#: cogs/config_commands.py:590
 msgid ""
 "Die Geburtstagsnachricht (ohne Alter) wurde erfolgreich aktualisiert! ✅"
 msgstr "나이 언급이 없는 생일 메시지가 성공적으로 업데이트되었습니다! ✅"
 
-#: cogs/config_commands.py:574
+#: cogs/config_commands.py:602
 msgid "Nachricht mit Altersangabe anpassen"
 msgstr "나이 포함 메시지 수정"
 
-#: cogs/config_commands.py:582
+#: cogs/config_commands.py:611
 msgid "Titel (%age)"
 msgstr "제목 (%age)"
 
-#: cogs/config_commands.py:591
+#: cogs/config_commands.py:620
 #, python-format
 msgid "Beschr. (%mention, %username, %age)"
 msgstr "설명 (%mention, %username, %age)"
 
-#: cogs/config_commands.py:601
+#: cogs/config_commands.py:630
 #, python-format
 msgid "Footer (optional, %username)"
 msgstr "바닥글 (선택 사항, %username)"
 
-#: cogs/config_commands.py:602
+#: cogs/config_commands.py:631
 msgid "Standard: Feiere schön!"
 msgstr "기본값: 즐거운 하루 보내세요!"
 
-#: cogs/config_commands.py:643
+#: cogs/config_commands.py:686
 msgid "Die Geburtstagsnachricht (mit Alter) wurde erfolgreich aktualisiert! ✅"
 msgstr "나이 포함 생일 메시지가 성공적으로 업데이트되었습니다! ✅"
 
-#: cogs/config_commands.py:655
+#: cogs/config_commands.py:698
 msgid "Bild-Texte anpassen"
 msgstr "이미지 텍스트 수정"
 
-#: cogs/config_commands.py:663
+#: cogs/config_commands.py:706
 #, python-format
 msgid "Bild-Titel ohne Alter (%username)"
 msgstr "나이 없는 이미지 제목 (%username)"
 
-#: cogs/config_commands.py:672
+#: cogs/config_commands.py:715
 #, python-format
 msgid "Bild-Titel mit Alter (%age, %username)"
 msgstr "나이 있는 이미지 제목 (%age, %username)"
 
-#: cogs/config_commands.py:681
+#: cogs/config_commands.py:724
 #, python-format
 msgid "Bild-Text ohne Alter (%username)"
 msgstr "나이 없는 이미지 텍스트 (%username)"
 
-#: cogs/config_commands.py:690
+#: cogs/config_commands.py:733
 #, python-format
 msgid "Bild-Text mit Alter (%username, %age)"
 msgstr "나이 있는 이미지 텍스트 (%username, %age)"
 
-#: cogs/config_commands.py:715
+#: cogs/config_commands.py:758
 msgid ""
 "Die Bild-Texte wurden übernommen. Klicke auf 'Speichern' um sie dauerhaft zu"
 " speichern. ✅"
 msgstr "이미지 텍스트가 적용되었습니다. 영구적으로 저장하려면 '저장'을 클릭하세요. ✅"
 
-#: cogs/config_commands.py:727
+#: cogs/config_commands.py:770
 msgid "Embed-Farbe anpassen"
 msgstr "임베드 색상 수정"
 
-#: cogs/config_commands.py:733
+#: cogs/config_commands.py:776
 msgid "Farbe des Embeds (Hex-Code, z.B. FF00FF)"
 msgstr "임베드 색상 (16진수 코드, 예: FF00FF)"
 
-#: cogs/config_commands.py:734
+#: cogs/config_commands.py:777
 #, python-brace-format
 msgid "Aktuell: {color}"
 msgstr "현재: {color}"
 
-#: cogs/config_commands.py:749
+#: cogs/config_commands.py:792
 msgid "Ungültiger Hex-Code."
 msgstr "유효하지 않은 16진수 코드입니다."
 
-#: cogs/config_commands.py:789 cogs/config_commands.py:1149
+#: cogs/config_commands.py:832 cogs/config_commands.py:1192
 msgid "Geburtstagskanal festlegen"
 msgstr "생일 채널 설정"
 
-#: cogs/config_commands.py:792
+#: cogs/config_commands.py:835
 msgid "Kanal auswählen..."
 msgstr "채널 선택..."
 
-#: cogs/config_commands.py:799
+#: cogs/config_commands.py:842
 msgid "Ziel-Kanal für Geburtstage:"
 msgstr "생일 대상 채널:"
 
-#: cogs/config_commands.py:811 cogs/config_commands.py:864
-#: cogs/config_commands.py:1377
+#: cogs/config_commands.py:854 cogs/config_commands.py:907
+#: cogs/config_commands.py:1427
 msgid ""
 "❌ Ich habe keine Berechtigung, auf den konfigurierten Kanal zuzugreifen."
 msgstr "❌ 설정된 채널에 액세스할 권한이 없습니다."
 
-#: cogs/config_commands.py:816 cogs/config_commands.py:868
+#: cogs/config_commands.py:859 cogs/config_commands.py:911
 msgid "❌ Ich kann keine Nachrichten in dem ausgewählten Kanal schreiben."
 msgstr "❌ 선택한 채널에 메시지를 작성할 수 없습니다."
 
-#: cogs/config_commands.py:839
+#: cogs/config_commands.py:882
 msgid "News-Kanal festlegen"
 msgstr "뉴스 채널 설정"
 
-#: cogs/config_commands.py:842
+#: cogs/config_commands.py:885
 msgid "Kanal auswählen, leer lassen zum Deaktivieren..."
 msgstr "채널을 선택하거나 비워두어 비활성화하세요..."
 
-#: cogs/config_commands.py:848
+#: cogs/config_commands.py:891
 msgid "Ziel-Kanal für News:"
 msgstr "뉴스 대상 채널:"
 
-#: cogs/config_commands.py:882
+#: cogs/config_commands.py:925
 msgid "Geburtstagsrolle festlegen"
 msgstr "생일 역할 설정"
 
-#: cogs/config_commands.py:885
+#: cogs/config_commands.py:928
 msgid "Rolle auswählen, leer lassen zum Deaktivieren..."
 msgstr "역할을 선택하세요. 비워두면 비활성화됩니다..."
 
-#: cogs/config_commands.py:892
+#: cogs/config_commands.py:935
 msgid "Geburtstagsrolle wählen"
 msgstr "생일 역할 선택"
 
-#: cogs/config_commands.py:923
+#: cogs/config_commands.py:966
 #, python-brace-format
 msgid ""
 "⚠️ Ich kann die Rolle {role} nicht vergeben, da sie höher oder gleichrangig "
 "mit meiner eigenen Rolle ist."
 msgstr "⚠️ {role} 역할이 제 역할보다 높거나 같아서 부여할 수 없습니다."
 
-#: cogs/config_commands.py:929
+#: cogs/config_commands.py:972
 msgid "❌ Du kannst nicht die @everyone Rolle als Geburtstagsrolle setzen."
 msgstr "❌ @everyone 역할은 생일 역할로 설정할 수 없습니다."
 
-#: cogs/config_commands.py:978
+#: cogs/config_commands.py:1021
 msgid "❌ Diese Sprache ist bereits eingestellt."
 msgstr "❌ 이미 설정된 언어입니다."
 
-#: cogs/config_commands.py:1016 cogs/config_commands.py:1124
-#: cogs/config_commands.py:1472
+#: cogs/config_commands.py:1059 cogs/config_commands.py:1167
+#: cogs/config_commands.py:1523
 #, python-brace-format
 msgid "Bild {count}"
 msgstr "이미지 {count}"
 
-#: cogs/config_commands.py:1024
+#: cogs/config_commands.py:1067
 msgid "Wähle ein Bild zum Löschen..."
 msgstr "삭제할 이미지 선택..."
 
-#: cogs/config_commands.py:1042
+#: cogs/config_commands.py:1085
 #, python-brace-format
 msgid "✅ Bild `{file}` wurde erfolgreich gelöscht!"
 msgstr "✅ 이미지 `{file}`이(가) 성공적으로 삭제되었습니다!"
 
-#: cogs/config_commands.py:1047
+#: cogs/config_commands.py:1090
 msgid "❌ Fehler beim Löschen der Datei."
 msgstr "❌ 파일을 삭제하는 중 오류가 발생했습니다."
 
-#: cogs/config_commands.py:1053
+#: cogs/config_commands.py:1096
 msgid "❌ Das Bild existiert nicht mehr."
 msgstr "❌ 더 이상 존재하지 않는 이미지입니다."
 
-#: cogs/config_commands.py:1064
+#: cogs/config_commands.py:1107
 msgid "➕ Bild hinzufügen"
 msgstr "➕ 이미지 추가"
 
-#: cogs/config_commands.py:1084
+#: cogs/config_commands.py:1127
 msgid "❌ Das Bildlimit von 10 Bildern wurde erreicht."
 msgstr "❌ 최대 10개의 이미지 제한에 도달했습니다."
 
-#: cogs/config_commands.py:1100
+#: cogs/config_commands.py:1143
 msgid "## Hintergrundbilder verwalten"
 msgstr "## 배경 이미지 관리"
 
-#: cogs/config_commands.py:1104
+#: cogs/config_commands.py:1147
 msgid ""
 "Du findest hier eine Liste aller Bilder, die du hinzugefügt hast. Solltest "
 "du derzeit keine Bilder hinzugefügt haben, wird das Standardbild genutzt."
 msgstr "여기에 추가한 모든 이미지 목록이 표시됩니다. 현재 추가된 이미지가 없다면 기본 이미지가 사용됩니다."
 
-#: cogs/config_commands.py:1149
+#: cogs/config_commands.py:1192
 msgid "Kanal"
 msgstr "채널"
 
-#: cogs/config_commands.py:1150
+#: cogs/config_commands.py:1193
 msgid "Rolle"
 msgstr "역할"
 
-#: cogs/config_commands.py:1150
+#: cogs/config_commands.py:1193
 msgid "Geburtstagsrolle zuweisen"
 msgstr "생일 역할 부여"
 
-#: cogs/config_commands.py:1151
+#: cogs/config_commands.py:1194
 msgid "Bilder An/Aus"
 msgstr "이미지 켜기/끄기"
 
-#: cogs/config_commands.py:1151
+#: cogs/config_commands.py:1194
 msgid "Geburtstagskarten aktivieren/deaktivieren"
 msgstr "생일 카드 활성화/비활성화"
 
-#: cogs/config_commands.py:1152
+#: cogs/config_commands.py:1195
 msgid "Farbe"
 msgstr "색상"
 
-#: cogs/config_commands.py:1152
+#: cogs/config_commands.py:1195
 msgid "Farbe der Embeds ändern"
 msgstr "임베드 색상 변경"
 
-#: cogs/config_commands.py:1153
+#: cogs/config_commands.py:1196
 msgid "Ankündigungen"
 msgstr "공지"
 
-#: cogs/config_commands.py:1153
+#: cogs/config_commands.py:1196
 msgid "News-Kanal verwalten"
 msgstr "뉴스 채널 관리"
 
-#: cogs/config_commands.py:1154
+#: cogs/config_commands.py:1197
 msgid "Sprache"
 msgstr "언어"
 
-#: cogs/config_commands.py:1154
+#: cogs/config_commands.py:1197
 msgid "Sprache des Bots ändern"
 msgstr "봇의 언어 변경"
 
-#: cogs/config_commands.py:1155
+#: cogs/config_commands.py:1198
 msgid "Nachricht (ohne Alter)"
 msgstr "메시지 (나이 미포함)"
 
-#: cogs/config_commands.py:1155
+#: cogs/config_commands.py:1198
 msgid "Embed-Text für Modus ohne Alter"
 msgstr "나이가 포함되지 않는 모드의 임베드 텍스트"
 
-#: cogs/config_commands.py:1156
+#: cogs/config_commands.py:1199
 msgid "Nachricht (mit Alter)"
 msgstr "메시지 (나이 포함)"
 
-#: cogs/config_commands.py:1156
+#: cogs/config_commands.py:1199
 msgid "Embed-Text für Modus mit Alter"
 msgstr "나이가 포함되는 모드의 임베드 텍스트"
 
-#: cogs/config_commands.py:1157
+#: cogs/config_commands.py:1200
 msgid "Uhrzeit"
 msgstr "시간"
 
-#: cogs/config_commands.py:1157
+#: cogs/config_commands.py:1200
 msgid "Sendezeit der Nachrichten anpassen"
 msgstr "메시지 전송 시간 조정"
 
-#: cogs/config_commands.py:1158
+#: cogs/config_commands.py:1201
 msgid "Banner-Design"
 msgstr "배너 디자인"
 
-#: cogs/config_commands.py:1158
+#: cogs/config_commands.py:1201
 msgid "Aussehen der Geburtstagsbanner anpassen"
 msgstr "생일 배너 외관 조정"
 
-#: cogs/config_commands.py:1159
+#: cogs/config_commands.py:1202
 msgid "Bilder-Verwaltung"
 msgstr "이미지 관리"
 
-#: cogs/config_commands.py:1159
+#: cogs/config_commands.py:1202
 msgid "Öffne das Verwaltungsfenster für Hintergrundbilder"
 msgstr "배경 이미지 관리 창 열기"
 
-#: cogs/config_commands.py:1163
+#: cogs/config_commands.py:1206
 msgid "Wähle eine Einstellung zum Bearbeiten..."
 msgstr "편집할 설정을 선택하세요..."
 
-#: cogs/config_commands.py:1254
+#: cogs/config_commands.py:1297
 msgid "🌍 Sprache"
 msgstr "🌍 언어"
 
-#: cogs/config_commands.py:1255
+#: cogs/config_commands.py:1298
 msgid ""
 "Hier kannst du die Sprache der Antworten des Bots anpassen.\n"
 "**HINWEIS:** Übersetzungen können fehlerhaft sein."
@@ -797,291 +816,287 @@ msgstr ""
 "여기서 봇의 응답 언어를 조정할 수 있습니다.\n"
 "**참고:** 번역에 오류가 있을 수 있습니다."
 
-#: cogs/config_commands.py:1322
+#: cogs/config_commands.py:1365
 msgid "❌ Nur in Servern möglich."
 msgstr "❌ 서버 내에서만 사용할 수 있습니다."
 
-#: cogs/config_commands.py:1354
+#: cogs/config_commands.py:1397
 msgid "❌ Nur auf einem Server möglich."
 msgstr "❌ 서버에서만 사용할 수 있습니다."
 
-#: cogs/config_commands.py:1366
+#: cogs/config_commands.py:1416
 msgid "❌ Es wurde kein Geburtstagskanal gesetzt."
 msgstr "❌ 설정된 생일 채널이 없습니다."
 
-#: cogs/config_commands.py:1374
+#: cogs/config_commands.py:1424
 msgid ""
 "❌ Der konfigurierte Kanal wurde nicht gefunden (gelöscht?). Bitte setze ihn "
 "in der Config neu."
 msgstr "❌ 설정된 채널을 찾을 수 없습니다 (삭제되었나요?). 설정에서 다시 지정해 주세요."
 
-#: cogs/config_commands.py:1445
+#: cogs/config_commands.py:1496
 msgid ""
 "❌ Ich habe keine Berechtigung, in den konfigurierten Kanal zu schreiben."
 msgstr "❌ 설정된 채널에 메시지를 보낼 권한이 없습니다."
 
-#: cogs/config_commands.py:1447
+#: cogs/config_commands.py:1498
 msgid "Test gesendet! ✅"
 msgstr "테스트 전송 완료! ✅"
 
-#: cogs/config_commands.py:1475
+#: cogs/config_commands.py:1526
 msgid "Hintergrund für Vorschau auswählen"
 msgstr "미리보기용 배경 선택"
 
-#: cogs/config_commands.py:1529
+#: cogs/config_commands.py:1580
 msgid "## 🎨 Banner-Design anpassen (1/2)"
 msgstr "## 🎨 배너 디자인 사용자 지정 (1/2)"
 
-#: cogs/config_commands.py:1533
+#: cogs/config_commands.py:1584
 msgid "Avatar/Text-Aktivierung und Avatar-Positionen"
 msgstr "아바타/텍스트 활성화 및 아바타 위치"
 
-#: cogs/config_commands.py:1539
+#: cogs/config_commands.py:1590
 msgid "## 🎨 Banner-Design anpassen (2/2)"
 msgstr "## 🎨 배너 디자인 사용자 지정 (2/2)"
 
-#: cogs/config_commands.py:1543
+#: cogs/config_commands.py:1594
 msgid "Text-Positionen, Farben und Größen"
 msgstr "텍스트 위치, 색상 및 크기"
 
-#: cogs/config_commands.py:1548
+#: cogs/config_commands.py:1599
 msgid "👤 Avatar"
 msgstr "👤 아바타"
 
-#: cogs/config_commands.py:1551 cogs/config_commands.py:1566
-msgid "Aktiviert"
-msgstr "활성화됨"
-
-#: cogs/config_commands.py:1555
+#: cogs/config_commands.py:1606
 msgid "Avatar aktiviert/deaktiviert"
 msgstr "아바타 활성화/비활성화"
 
-#: cogs/config_commands.py:1563
+#: cogs/config_commands.py:1614
 msgid "📝 Text"
 msgstr "📝 텍스트"
 
-#: cogs/config_commands.py:1570
+#: cogs/config_commands.py:1621
 msgid "Text aktiviert/deaktiviert"
 msgstr "텍스트 활성화/비활성화"
 
-#: cogs/config_commands.py:1580
+#: cogs/config_commands.py:1631
 msgid "✏️ Bild-Texte anpassen"
 msgstr "✏️ 이미지 텍스트 사용자 지정"
 
-#: cogs/config_commands.py:1587
+#: cogs/config_commands.py:1638
 msgid "📍 Text-Position (Vertikal)"
 msgstr "📍 텍스트 위치 (수직)"
 
-#: cogs/config_commands.py:1590 cogs/config_commands.py:1639
+#: cogs/config_commands.py:1641 cogs/config_commands.py:1690
 msgid "Oben"
 msgstr "위"
 
-#: cogs/config_commands.py:1591 cogs/config_commands.py:1607
-#: cogs/config_commands.py:1640 cogs/config_commands.py:1656
+#: cogs/config_commands.py:1642 cogs/config_commands.py:1658
+#: cogs/config_commands.py:1691 cogs/config_commands.py:1707
 msgid "Mitte"
 msgstr "가운데"
 
-#: cogs/config_commands.py:1592 cogs/config_commands.py:1641
+#: cogs/config_commands.py:1643 cogs/config_commands.py:1692
 msgid "Unten"
 msgstr "아래"
 
-#: cogs/config_commands.py:1595
+#: cogs/config_commands.py:1646
 msgid "Text-Position (Vertikal)"
 msgstr "텍스트 위치 (수직)"
 
-#: cogs/config_commands.py:1603
+#: cogs/config_commands.py:1654
 msgid "📍 Text-Position (Horizontal)"
 msgstr "📍 텍스트 위치 (수평)"
 
-#: cogs/config_commands.py:1606 cogs/config_commands.py:1655
+#: cogs/config_commands.py:1657 cogs/config_commands.py:1706
 msgid "Links"
 msgstr "왼쪽"
 
-#: cogs/config_commands.py:1608 cogs/config_commands.py:1657
+#: cogs/config_commands.py:1659 cogs/config_commands.py:1708
 msgid "Rechts"
 msgstr "오른쪽"
 
-#: cogs/config_commands.py:1611
+#: cogs/config_commands.py:1662
 msgid "Text-Position (Horizontal)"
 msgstr "텍스트 위치 (수평)"
 
-#: cogs/config_commands.py:1620
+#: cogs/config_commands.py:1671
 msgid "📷 Bild-Position"
 msgstr "📷 이미지 위치"
 
-#: cogs/config_commands.py:1623
+#: cogs/config_commands.py:1674
 msgid "Über dem Embed"
 msgstr "임베드 위"
 
-#: cogs/config_commands.py:1624
+#: cogs/config_commands.py:1675
 msgid "Unter dem Embed"
 msgstr "임베드 아래"
 
-#: cogs/config_commands.py:1627
+#: cogs/config_commands.py:1678
 msgid "Bild-Position relativ zum Embed"
 msgstr "임베드에 대한 이미지 위치"
 
-#: cogs/config_commands.py:1636
+#: cogs/config_commands.py:1687
 msgid "👤 Avatar-Position (Vertikal)"
 msgstr "👤 아바타 위치 (수직)"
 
-#: cogs/config_commands.py:1644
+#: cogs/config_commands.py:1695
 msgid "Avatar-Position (Vertikal)"
 msgstr "아바타 위치 (수직)"
 
-#: cogs/config_commands.py:1652
+#: cogs/config_commands.py:1703
 msgid "👤 Avatar-Position (Horizontal)"
 msgstr "👤 아바타 위치 (수평)"
 
-#: cogs/config_commands.py:1660
+#: cogs/config_commands.py:1711
 msgid "Avatar-Position (Horizontal)"
 msgstr "아바타 위치 (수평)"
 
-#: cogs/config_commands.py:1668
+#: cogs/config_commands.py:1719
 msgid "🎨 Text-Farbe"
 msgstr "🎨 텍스트 색상"
 
-#: cogs/config_commands.py:1671
+#: cogs/config_commands.py:1722
 msgid "Schwarz"
 msgstr "검정색"
 
-#: cogs/config_commands.py:1672
+#: cogs/config_commands.py:1723
 msgid "Weiß"
 msgstr "흰색"
 
-#: cogs/config_commands.py:1673
+#: cogs/config_commands.py:1724
 msgid "Rot"
 msgstr "빨간색"
 
-#: cogs/config_commands.py:1674
+#: cogs/config_commands.py:1725
 msgid "Blau"
 msgstr "파란색"
 
-#: cogs/config_commands.py:1675
+#: cogs/config_commands.py:1726
 msgid "Grün"
 msgstr "초록색"
 
-#: cogs/config_commands.py:1676
+#: cogs/config_commands.py:1727
 msgid "Gelb"
 msgstr "노란색"
 
-#: cogs/config_commands.py:1677
+#: cogs/config_commands.py:1728
 msgid "Lila"
 msgstr "보라색"
 
-#: cogs/config_commands.py:1678
+#: cogs/config_commands.py:1729
 msgid "Orange"
 msgstr "주황색"
 
-#: cogs/config_commands.py:1681
+#: cogs/config_commands.py:1732
 msgid "Text-Farbe"
 msgstr "텍스트 색상"
 
-#: cogs/config_commands.py:1689
+#: cogs/config_commands.py:1740
 msgid "📏 Titel-Größe"
 msgstr "📏 제목 크기"
 
-#: cogs/config_commands.py:1692
+#: cogs/config_commands.py:1743
 msgid "Klein (50px)"
 msgstr "작게 (50px)"
 
-#: cogs/config_commands.py:1693
+#: cogs/config_commands.py:1744
 msgid "Normal (75px)"
 msgstr "보통 (75px)"
 
-#: cogs/config_commands.py:1694
+#: cogs/config_commands.py:1745
 msgid "Groß (100px)"
 msgstr "크게 (100px)"
 
-#: cogs/config_commands.py:1695
+#: cogs/config_commands.py:1746
 msgid "Sehr Groß (125px)"
 msgstr "매우 크게 (125px)"
 
-#: cogs/config_commands.py:1696
+#: cogs/config_commands.py:1747
 msgid "Riesig (150px)"
 msgstr "아주 크게 (150px)"
 
-#: cogs/config_commands.py:1699
+#: cogs/config_commands.py:1750
 msgid "Titel-Größe"
 msgstr "제목 크기"
 
-#: cogs/config_commands.py:1707
+#: cogs/config_commands.py:1758
 msgid "📏 Name-Größe"
 msgstr "📏 이름 크기"
 
-#: cogs/config_commands.py:1710
+#: cogs/config_commands.py:1761
 msgid "Klein (60px)"
 msgstr "작게 (60px)"
 
-#: cogs/config_commands.py:1711
+#: cogs/config_commands.py:1762
 msgid "Normal (105px)"
 msgstr "보통 (105px)"
 
-#: cogs/config_commands.py:1712
+#: cogs/config_commands.py:1763
 msgid "Groß (140px)"
 msgstr "크게 (140px)"
 
-#: cogs/config_commands.py:1713
+#: cogs/config_commands.py:1764
 msgid "Sehr Groß (170px)"
 msgstr "매우 크게 (170px)"
 
-#: cogs/config_commands.py:1714
+#: cogs/config_commands.py:1765
 msgid "Riesig (200px)"
 msgstr "아주 크게 (200px)"
 
-#: cogs/config_commands.py:1717
+#: cogs/config_commands.py:1768
 msgid "Name-Größe"
 msgstr "이름 크기"
 
-#: cogs/config_commands.py:1725
+#: cogs/config_commands.py:1776
 msgid "📐 Avatar-Größe"
 msgstr "📐 아바타 크기"
 
-#: cogs/config_commands.py:1728
+#: cogs/config_commands.py:1779
 msgid "Klein (25%)"
 msgstr "작게 (25%)"
 
-#: cogs/config_commands.py:1729
+#: cogs/config_commands.py:1780
 msgid "Normal (45%)"
 msgstr "보통 (45%)"
 
-#: cogs/config_commands.py:1730
+#: cogs/config_commands.py:1781
 msgid "Groß (60%)"
 msgstr "크게 (60%)"
 
-#: cogs/config_commands.py:1731
+#: cogs/config_commands.py:1782
 msgid "Sehr Groß (75%)"
 msgstr "매우 크게 (75%)"
 
-#: cogs/config_commands.py:1734
+#: cogs/config_commands.py:1785
 msgid "Avatar-Größe"
 msgstr "아바타 크기"
 
-#: cogs/config_commands.py:1744
+#: cogs/config_commands.py:1795
 msgid "⬅️ Zurück"
 msgstr "⬅️ 뒤로"
 
-#: cogs/config_commands.py:1750
+#: cogs/config_commands.py:1801
 msgid "Weiter ➡️"
 msgstr "다음 ➡️"
 
-#: cogs/config_commands.py:1759
+#: cogs/config_commands.py:1810
 msgid "💾 Speichern"
 msgstr "💾 저장"
 
-#: cogs/config_commands.py:1764
+#: cogs/config_commands.py:1815
 msgid "👀 Vorschau"
 msgstr "👀 미리보기"
 
-#: cogs/config_commands.py:1867
+#: cogs/config_commands.py:1918
 msgid "👀 So wird das Embed aussehen:"
 msgstr "👀 임베드는 다음과 같이 표시됩니다:"
 
-#: cogs/config_commands.py:1940
+#: cogs/config_commands.py:1991
 msgid "✅ Banner-Einstellungen gespeichert!"
 msgstr "✅ 배너 설정이 저장되었습니다!"
 
-#: cogs/info_commands.py:31
+#: cogs/info_commands.py:30
 #, python-brace-format
 msgid ""
 "Hey! Ich bin **Birthdayyyyys**, ein Bot, um Leuten zu ihrem **Geburtstag** zu **gratulieren**! :)\n"
@@ -1102,132 +1117,132 @@ msgstr ""
 "ℹ️ 버전: v{bot_version}\n"
 "🌐 웹사이트: https://birthdayyyyys.christianst.xyz"
 
-#: cogs/info_commands.py:69
+#: cogs/info_commands.py:68
 msgid "🎉 Birthdayyyyys - Hilfe"
 msgstr "🎉 Birthdayyyyys - 도움말"
 
-#: cogs/info_commands.py:70
+#: cogs/info_commands.py:69
 msgid "Willkommen! Hier findest du alle verfügbaren Befehle."
 msgstr "환영합니다! 여기에서 사용 가능한 모든 명령어를 확인하실 수 있습니다."
 
-#: cogs/info_commands.py:75
+#: cogs/info_commands.py:74
 msgid "📅 Geburtstagsbefehle"
 msgstr "📅 생일 명령어"
 
-#: cogs/info_commands.py:77
+#: cogs/info_commands.py:76
 msgid "Deinen Geburtstag festlegen"
 msgstr "내 생일 설정하기"
 
-#: cogs/info_commands.py:78
+#: cogs/info_commands.py:77
 msgid "Deinen Geburtstag entfernen"
 msgstr "내 생일 삭제하기"
 
-#: cogs/info_commands.py:79
+#: cogs/info_commands.py:78
 msgid "Geburtstag anzeigen"
 msgstr "생일 확인하기"
 
-#: cogs/info_commands.py:80
+#: cogs/info_commands.py:79
 msgid "Geburtstagskalender anzeigen"
 msgstr "생일 달력 보기"
 
-#: cogs/info_commands.py:86
+#: cogs/info_commands.py:85
 msgid "⚙️ Konfiguration"
 msgstr "⚙️ 환경 설정"
 
-#: cogs/info_commands.py:88
+#: cogs/info_commands.py:87
 msgid "Bot-Einstellungen öffnen"
 msgstr "봇 설정 열기"
 
-#: cogs/info_commands.py:89
+#: cogs/info_commands.py:88
 msgid "Geburtstagsnachricht testen"
 msgstr "생일 축하 메시지 테스트"
 
-#: cogs/info_commands.py:95
+#: cogs/info_commands.py:94
 msgid "ℹ️ Information"
 msgstr "ℹ️ 정보"
 
-#: cogs/info_commands.py:97
+#: cogs/info_commands.py:96
 msgid "Bot-Informationen anzeigen"
 msgstr "봇 정보 표시"
 
-#: cogs/info_commands.py:98
+#: cogs/info_commands.py:97
 msgid "Bot-Latenz prüfen"
 msgstr "봇 지연 시간 확인"
 
-#: cogs/info_commands.py:99
+#: cogs/info_commands.py:98
 msgid "Diese Hilfe anzeigen"
 msgstr "이 도움말 표시"
 
-#: cogs/info_commands.py:105
+#: cogs/info_commands.py:104
 msgid "📚 Dokumentation"
 msgstr "📚 문서"
 
-#: cogs/info_commands.py:106
+#: cogs/info_commands.py:105
 msgid ""
 "Für ausführliche Anleitungen und weitere Informationen besuche unsere "
 "[Dokumentation](https://birthdayyyyys.christianst.xyz/docs)."
 msgstr ""
 "자세한 가이드와 추가 정보는 [문서](https://birthdayyyyys.christianst.xyz/docs)를 방문해 주세요."
 
-#: cogs/info_commands.py:112
+#: cogs/info_commands.py:111
 msgid "🔧 Admin-Hinweis"
 msgstr "🔧 관리자 안내"
 
-#: cogs/info_commands.py:113
+#: cogs/info_commands.py:112
 msgid ""
 "Als Server-Administrator kannst du `/config` nutzen, um alle Bot-"
 "Einstellungen anzupassen."
 msgstr "서버 관리자라면 `/config`를 사용하여 모든 봇 설정을 조정할 수 있습니다."
 
-#: cogs/info_commands.py:118
+#: cogs/info_commands.py:117
 msgid "Bei Fragen oder Problemen: https://birthdayyyyys.christianst.xyz/docs"
 msgstr "질문이나 문제가 있으신가요? https://birthdayyyyys.christianst.xyz/docs"
 
-#: cogs/info_commands.py:151
+#: cogs/info_commands.py:155
 msgid "❌ Datenbankfehler"
 msgstr "❌ 데이터베이스 오류"
 
-#: cogs/info_commands.py:157
+#: cogs/info_commands.py:161
 msgid "⏱️ Ping-Ergebnisse"
 msgstr "⏱️ 핑 결과"
 
-#: cogs/info_commands.py:158
+#: cogs/info_commands.py:162
 msgid "Latenzzeiten des Bots zu verschiedenen Komponenten:"
 msgstr "다양한 구성 요소에 대한 봇의 지연 시간:"
 
-#: cogs/info_commands.py:163
+#: cogs/info_commands.py:167
 msgid "🤖 Interne Verarbeitung"
 msgstr "🤖 내부 처리"
 
-#: cogs/info_commands.py:168
+#: cogs/info_commands.py:172
 msgid "🌐 Discord API (Heartbeat)"
 msgstr "🌐 Discord API (하트비트)"
 
-#: cogs/info_commands.py:173
+#: cogs/info_commands.py:177
 msgid "💾 Datenbank"
 msgstr "💾 데이터베이스"
 
-#: cogs/setup-help.py:15
+#: cogs/setup-help.py:16
 msgid "Zurück"
 msgstr "뒤로"
 
-#: cogs/setup-help.py:16 cogs/setup-help.py:22
+#: cogs/setup-help.py:17 cogs/setup-help.py:26
 msgid "Weiter"
 msgstr "다음"
 
-#: cogs/setup-help.py:17
+#: cogs/setup-help.py:19
 msgid "Konfiguration öffnen"
 msgstr "설정 열기"
 
-#: cogs/setup-help.py:22
+#: cogs/setup-help.py:26
 msgid "Abschließen"
 msgstr "완료"
 
-#: cogs/setup-help.py:29
+#: cogs/setup-help.py:33
 msgid "Schritt 1/4: Kanal einstellen"
 msgstr "1/4 단계: 채널 설정"
 
-#: cogs/setup-help.py:30
+#: cogs/setup-help.py:34
 msgid ""
 "**Wähle den Kanal, in dem Geburtstagsgrüße gesendet werden sollen.**\n"
 "\n"
@@ -1241,11 +1256,11 @@ msgstr ""
 "\n"
 "👉 `/config`를 사용하고 메뉴에서 '채널'을 선택하세요."
 
-#: cogs/setup-help.py:38
+#: cogs/setup-help.py:42
 msgid "Schritt 2/4: Nachrichten anpassen"
 msgstr "2/4 단계: 메시지 사용자 지정"
 
-#: cogs/setup-help.py:39
+#: cogs/setup-help.py:43
 #, python-format
 msgid ""
 "**Passe die Geburtstagsgrüße an deinen Server an.**\n"
@@ -1268,11 +1283,11 @@ msgstr ""
 "\n"
 "👉 `/config`를 사용하고 '메시지 (나이 있음/없음)'를 선택하세요."
 
-#: cogs/setup-help.py:49
+#: cogs/setup-help.py:53
 msgid "Schritt 3/4: Bilder aktivieren"
 msgstr "3/4 단계: 이미지 활성화"
 
-#: cogs/setup-help.py:50
+#: cogs/setup-help.py:54
 msgid ""
 "**Aktiviere die automatische Bildgenerierung.**\n"
 "\n"
@@ -1286,11 +1301,11 @@ msgstr ""
 "\n"
 "👉 `/config`를 사용하고 '이미지 켜기/끄기'를 선택하세요."
 
-#: cogs/setup-help.py:58
+#: cogs/setup-help.py:62
 msgid "Schritt 4/4: Testen & Mitglieder einladen"
 msgstr "4/4 단계: 테스트 및 멤버 초대"
 
-#: cogs/setup-help.py:59
+#: cogs/setup-help.py:63
 msgid ""
 "**Teste deine Konfiguration und lade Mitglieder ein.**\n"
 "\n"
@@ -1308,11 +1323,11 @@ msgstr ""
 "\n"
 "🎉 이제 서버에서 생일을 축하할 준비가 되었습니다!"
 
-#: cogs/setup-help.py:83
+#: cogs/setup-help.py:87
 msgid "🎉 Setup abgeschlossen!"
 msgstr "🎉 설정이 완료되었습니다!"
 
-#: cogs/setup-help.py:84
+#: cogs/setup-help.py:88
 msgid ""
 "Vielen Dank für das Einrichten von Birthdayyyyys!\n"
 "\n"
@@ -1326,32 +1341,31 @@ msgstr ""
 "\n"
 "봇이 마음에 드셨다면 **__[TopGG](https://top.gg/bot/1389267222261792868)__**에서 리뷰를 남겨주세요!"
 
-#: cogs/setup-help.py:129
+#: cogs/setup-help.py:138
 msgid "👋 Willkommen bei Birthdayyyyys!"
 msgstr "👋 Birthdayyyyys에 오신 것을 환영합니다!"
 
-#: cogs/setup-help.py:130
+#: cogs/setup-help.py:139
 msgid ""
 "Danke, dass du Birthdayyyyys zu deinem Server hinzugefügt hast! Folge dem "
 "interaktiven Guide unten, um den Bot in wenigen Minuten einzurichten."
-msgstr ""
-"Birthdayyyyys를 서버에 추가해주셔서 감사합니다! 몇 분 만에 봇을 설정할 수 있도록 아래의 대화형 가이드를 따라주세요."
+msgstr "Birthdayyyyys를 서버에 추가해 주셔서 감사합니다! 아래의 대화형 가이드에 따라 몇 분 만에 봇을 설정하세요."
 
-#: cogs/setup-help.py:136
+#: cogs/setup-help.py:145
 msgid "⚡ Schnellstart"
 msgstr "⚡ 빠른 시작"
 
-#: cogs/setup-help.py:137
+#: cogs/setup-help.py:146
 msgid ""
 "Klicke auf 'Guide starten' um durch die Einrichtung geführt zu werden. Oder "
 "nutze direkt `/config` für alle Einstellungen."
 msgstr "'가이드 시작'을 클릭하여 설정을 진행하세요. 또는 모든 설정에 바로 `/config`를 사용할 수 있습니다."
 
-#: cogs/setup-help.py:143
+#: cogs/setup-help.py:152
 msgid "📋 Die wichtigsten Befehle"
 msgstr "📋 주요 명령어"
 
-#: cogs/setup-help.py:144
+#: cogs/setup-help.py:153
 msgid ""
 "• `/config` - Bot konfigurieren\n"
 "• `/birthday-set` - Geburtstag festlegen\n"
@@ -1363,15 +1377,15 @@ msgstr ""
 "• `/birthday-list` - 모든 생일 목록 보기\n"
 "• `/help` - 추가 도움말"
 
-#: cogs/setup-help.py:152
+#: cogs/setup-help.py:161
 msgid "💡 Brauchst du Hilfe?"
 msgstr "💡 도움이 필요하신가요?"
 
-#: cogs/setup-help.py:153
+#: cogs/setup-help.py:162
 msgid "Support Server: https://discord.gg/utD4afUrgt"
 msgstr "서포트 서버: https://discord.gg/utD4afUrgt"
 
-#: cogs/setup-help.py:158
+#: cogs/setup-help.py:167
 msgid "Danke für's Nutzen von Birthdayyyyys!"
 msgstr "Birthdayyyyys를 이용해주셔서 감사합니다!"
 

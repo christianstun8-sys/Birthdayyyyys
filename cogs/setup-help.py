@@ -5,16 +5,20 @@ from cogs.birthday_check_task import setup_database_record
 from utils.logger import log
 
 class SetupGuideView(discord.ui.View):
-    def __init__(self, bot, guild_id: int):
+    def __init__(self, bot, guild_id: int, is_dm: bool = False):
         self.bot = bot
         self.guild_id = guild_id
         self.step = 1
         self.total_steps = 4
+        self.is_dm = is_dm
         self._ = translator.get_translation(bot.guild_configs.get(guild_id, {}).get("lang", "en"))
         super().__init__(timeout=None)
         self.prev_button.label = self._("Zurück")
         self.next_button.label = self._("Weiter")
-        self.config_button.label = self._("Konfiguration öffnen")
+        if not self.is_dm:
+            self.config_button.label = self._("Konfiguration öffnen")
+        else:
+            self.remove_item(self.config_button)
         self.update_buttons()
 
     def update_buttons(self):
@@ -186,7 +190,8 @@ class Setuphelp(commands.Cog):
         if not sent:
             try:
                 if guild.owner:
-                    await guild.owner.send(embed=welcome_embed, view=guide_view)
+                    guide_view_dm = SetupGuideView(self.bot, guild.id, is_dm=True)
+                    await guild.owner.send(embed=welcome_embed, view=guide_view_dm)
             except discord.Forbidden:
                 log(f"Could not send message to server {guild.name} or its owner.", 'WARNING')
 
